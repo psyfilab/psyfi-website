@@ -7,10 +7,12 @@ import {
     useEffect,
     useMemo,
     useRef,
-    useState,
     type ReactNode,
 } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { usePathname, useRouter } from "next/navigation";
+import { SiteLink } from "./SiteLink";
+import { normalizePath } from "@/lib/routes";
 import { Container } from "./Container";
 import { Logo } from "./Logo";
 import { CloseIcon } from "./Icons";
@@ -29,35 +31,63 @@ export function useTeam() {
     return ctx;
 }
 
-/** Wrap the page once. Renders the sheet on top of everything when opened. */
+/**
+ * Wrap the page once. The sheet is open exactly when the address is /team,
+ * so psyfilab.com/team opens it, and Back / Esc / Close shut it again.
+ */
 export function TeamProvider({ children }: { children: ReactNode }) {
-    const [isOpen, setIsOpen] = useState(false);
-    const open = useCallback(() => setIsOpen(true), []);
-    const close = useCallback(() => setIsOpen(false), []);
-    const value = useMemo(() => ({ open, close, isOpen }), [open, close, isOpen]);
+  const pathname = normalizePath(usePathname());
+  const router = useRouter();
+  const isOpen = pathname === "/team";
 
-    return (
-        <TeamContext.Provider value={value}>
-            {children}
-            <AnimatePresence>{isOpen && <TeamSheet onClose={close} />}</AnimatePresence>
-        </TeamContext.Provider>
-    );
+  const lastPage = useRef("/"); // where to return to when the sheet closes
+  const prevPath = useRef<string | null>(null);
+  const openedInApp = useRef(false); // true if the visitor arrived by clicking (so Back works)
+  useEffect(() => {
+    if (isOpen) {
+      if (prevPath.current !== null && prevPath.current !== "/team") openedInApp.current = true;
+    } else {
+      lastPage.current = pathname;
+    }
+    prevPath.current = pathname;
+  }, [isOpen, pathname]);
+
+  const open = useCallback(() => {
+    router.push("/team", { scroll: false });
+  }, [router]);
+
+  const close = useCallback(() => {
+    if (openedInApp.current) {
+      openedInApp.current = false;
+      router.back();
+    } else {
+      router.push(lastPage.current, { scroll: false });
+    }
+  }, [router]);
+
+  const value = useMemo(() => ({ open, close, isOpen }), [open, close, isOpen]);
+
+  return (
+    <TeamContext.Provider value={value}>
+      {children}
+      <AnimatePresence>{isOpen && <TeamSheet onClose={close} />}</AnimatePresence>
+    </TeamContext.Provider>
+  );
 }
 
-/** A plain-text button that opens the sheet (used in the footer). */
+/** A link to /team (used in the footer). */
 export function TeamLink({
-    children,
-    className = "",
+  children,
+  className = "",
 }: {
-    children: ReactNode;
-    className?: string;
+  children: ReactNode;
+  className?: string;
 }) {
-    const { open } = useTeam();
-    return (
-        <button type="button" onClick={open} className={className}>
-            {children}
-        </button>
-    );
+  return (
+    <SiteLink href="/team" className={className}>
+      {children}
+    </SiteLink>
+  );
 }
 
 /* ---------- the sheet ---------- */

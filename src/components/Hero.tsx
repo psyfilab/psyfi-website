@@ -65,7 +65,7 @@ export function Hero() {
             <Button opensDiagnostic variant="primary" arrow>
               Book a diagnostic
             </Button>
-            <Button href="#method" variant="outline">
+            <Button href="/method" variant="outline">
               See the method
             </Button>
           </div>

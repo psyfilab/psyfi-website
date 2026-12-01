@@ -21,9 +21,14 @@ const mono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PsyFi | Behavioural intelligence layer",
+  metadataBase: new URL("https://psyfilab.com"),
+  title: {
+    default: "Behavioural intelligence layer | PsyFi",
+    template: "%s | PsyFi",
+  },
   description:
-    "PSYFI converts user behaviour into standardized decision signals so your fintech or healthtech can price risk, predict adherence, and improve acquisition quality with confidence.",
+    "PsyFi converts user behaviour into standardized decision signals so your fintech or healthtech can price risk, predict adherence, and improve acquisition quality with confidence.",
+  openGraph: { siteName: "PsyFi", type: "website" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

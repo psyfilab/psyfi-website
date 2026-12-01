@@ -1,24 +1,37 @@
 import { Container } from "./Container";
 import { Logo } from "./Logo";
-import { TeamLink } from "./TeamSheet";
+import { SiteLink } from "./SiteLink";
 
 const COLUMNS = [
   {
     title: "Product",
-    links: ["PsyFi OS", "Engagement Intelligence", "Pattern Library", "Data Graph"],
+    links: [
+      { label: "PsyFi OS", href: "/product" },
+      { label: "Engagement Intelligence", href: "/product" },
+      { label: "Pattern Library", href: "/product" },
+      { label: "Data Graph", href: "/product" },
+    ],
   },
-  { title: "Markets", links: ["Fintech & BFSI", "Healthtech", "India landscape"] },
-  { title: "Lab", links: ["Method", "Evidence", "Team", "Contact"] },
+  {
+    title: "Markets",
+    links: [
+      { label: "Fintech & BFSI", href: "/markets" },
+      { label: "Healthtech", href: "/markets" },
+      { label: "India landscape", href: "/markets" },
+    ],
+  },
+  {
+    title: "Lab",
+    links: [
+      { label: "Method", href: "/method" },
+      { label: "Process", href: "/process" },
+      { label: "Evidence", href: "/evidence" },
+      { label: "Partners", href: "/partners" },
+      { label: "Team", href: "/team" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
 ];
-
-const LINK_TARGETS: Record<string, string> = {
-  Method: "#method",
-  Evidence: "#evidence",
-  Contact: "#contact",
-  "PsyFi OS": "#product",
-  Fintech: "#markets",
-  Healthtech: "#markets",
-};
 
 export function Footer() {
   return (
@@ -40,20 +53,14 @@ export function Footer() {
                   {title}
                 </p>
                 <ul className="mt-[22px] flex flex-col gap-[7px]">
-                  {links.map((label) => (
+                  {links.map(({ label, href }) => (
                     <li key={label}>
-                      {label === "Team" ? (
-                        <TeamLink className="text-left text-[16px] leading-6 text-[#3a2a4d] transition-colors hover:text-coral-ink">
-                          {label}
-                        </TeamLink>
-                      ) : (
-                        <a
-                          href={LINK_TARGETS[label] ?? "#top"}
-                          className="text-[16px] leading-6 text-[#3a2a4d] transition-colors hover:text-coral-ink"
-                        >
-                          {label}
-                        </a>
-                      )}
+                      <SiteLink
+                        href={href}
+                        className="text-left text-[16px] leading-6 text-[#3a2a4d] transition-colors hover:text-coral-ink"
+                      >
+                        {label}
+                      </SiteLink>
                     </li>
                   ))}
                 </ul>

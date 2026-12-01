@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { ArrowRightIcon } from "./Icons";
 import { useDiagnostic } from "./DiagnosticModal";
+import { SiteLink } from "./SiteLink";
 
 const variants = {
   /** Small plum button for the header */
@@ -54,6 +55,14 @@ export function Button({
       <button type="button" onClick={open} className={className}>
         {content}
       </button>
+    );
+  }
+  // Links inside this site use clean URLs and glide instead of reloading
+  if (href && href.startsWith("/")) {
+    return (
+      <SiteLink href={href} className={className}>
+        {content}
+      </SiteLink>
     );
   }
 
