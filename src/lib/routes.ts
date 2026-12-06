@@ -46,6 +46,12 @@ export const ROUTES = {
         title: "Team",
         description: "Meet the PsyFi advisors and the team behind the lab.",
     },
+    "/blog": {
+        id: "blog",
+        title: "Blog",
+        description:
+            "Short deep dives into the psychology behind products people love. Swipe through, or read the full story.",
+    },
     "/contact": {
         id: "contact",
         title: "Contact",

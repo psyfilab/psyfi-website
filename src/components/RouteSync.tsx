@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { ROUTES, SCROLL_SECTIONS, isRoute, normalizePath } from "@/lib/routes";
 import { isScrollLocked, scrollToRoute } from "@/lib/scroll";
 
+const SHEETS = ["/team", "/blog"];
+
 /**
  * Keeps the address bar and the page in step:
  * - opening psyfilab.com/method (or clicking a link) scrolls to that section
@@ -30,8 +32,8 @@ export function RouteSync() {
             spyPath.current = null;
             return;
         }
-        // The team sheet sits on top of the page; opening or closing it never moves the page.
-        if (pathname === "/team" || prev === "/team") return;
+        // The team and blog sheets sit on top of the page; opening or closing them never moves it.
+        if (SHEETS.includes(pathname) || (prev !== null && SHEETS.includes(prev))) return;
 
         // First load straight onto a section URL
         if (prev === null) {
@@ -75,7 +77,7 @@ export function RouteSync() {
             if (isScrollLocked() || Date.now() < spyReadyAt.current) return;
             // Never touch the URL while the sheet is open or while a navigation is under way
             if (normalizePath(window.location.pathname) !== pathRef.current) return;
-            if (pathRef.current === "/team") return;
+            if (SHEETS.includes(pathRef.current)) return;
             for (const entry of entries) {
                 if (!entry.isIntersecting) continue;
                 const next = byId.get(entry.target.id);

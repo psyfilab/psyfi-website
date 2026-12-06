@@ -1,0 +1,614 @@
+/**
+ * Blog posts live here. To add a new post, copy the object below, give it a new
+ * slug, put its images in public/blog/<slug>/, and rewrite the slides.
+ *
+ * Text markup you can use inside slide text:
+ *   *italic*   **bold**   ~~coral text~~
+ *   {{lavender highlight}}   ((salmon highlight))   [[coral highlight]]
+ */
+
+export type Chart =
+  /** Tap between options; a row of "jars" and a % bar change. */
+  | { type: "jars"; caption: string; options: { label: string; count: number; value: number }[] }
+  /** A ring that fills up to `value` percent. */
+  | { type: "ring"; value: number; prefix?: string; suffix?: string; label: string }
+  /** Tap between options to see a different result word. */
+  | { type: "switch"; prompt?: string; options: { label: string; result: string }[] }
+  /** A balance that tips toward the heavier (bigger) side when tapped. */
+  | { type: "balance"; left: string; right: string; prompt?: string }
+  /** A big number that counts up, with one dot per unit. */
+  | { type: "count"; value: number; suffix: string; label: string };
+
+export type Slide = (
+  | {
+    kind: "cover";
+    number: string;
+    title: string[];
+    years: string;
+    /** Where the year note sits next to the title (default: bottom) */
+    yearsAt?: "top" | "bottom";
+    hook: string;
+  }
+  | {
+    kind: "timeline";
+    label: string;
+    rows: { big: string; text: string; tone: "ink" | "coral" | "torn" }[];
+    note: string;
+    lead: string;
+    text: string;
+    /** Size of the big words in the left column (default 140) */
+    bigSize?: number;
+  }
+  | {
+    kind: "reveal";
+    before: { note: string; text: string };
+    after: { note: string; text: string; aside: string };
+    prompt: string;
+  }
+  | { kind: "stack"; label: string; lines: string[]; note: string; lead: string; text: string }
+  | {
+    kind: "question";
+    n: number;
+    q: string;
+    headline: string;
+    body?: string;
+    groups?: string[][];
+    chart?: Chart;
+    note?: string;
+  }
+  | { kind: "takeaway"; lines: string[]; text?: string; note: string }
+) & {
+  /** Dark plum background (true) or cream (false). Each kind has its own default. */
+  dark?: boolean;
+};
+
+export type Post = {
+  slug: string;
+  /** "Deep dive" label and its number, shown as "Deep dive No. 13" */
+  kind: string;
+  number: string;
+  /** Short name, used as the card title */
+  title: string;
+  /** Title used in Google results and when the link is shared */
+  seoTitle: string;
+  /** The first lines of the post */
+  headline: string;
+  summary: string;
+  readMinutes: number;
+  tags: string[];
+  linkedinUrl: string;
+  cover: string;
+  /** The original LinkedIn carousel images, in order */
+  images: string[];
+  slides: Slide[];
+  /** Use the extra-heavy display font for the big headings */
+  heavy?: boolean;
+  /** The full text, one paragraph per entry. Starts with the lead, ends with the takeaway. */
+  article: string[];
+};
+
+const dir = "/blog/trader-joes";
+const cocaDir = "/blog/cocacola";
+const ikeaDir = "/blog/ikea";
+const nikeDir = "/blog/nike";
+
+export const POSTS: Post[] = [
+  {
+    slug: "trader-joes",
+    kind: "Deep dive",
+    number: "13",
+    title: "Trader Joe's",
+    seoTitle: "Trader Joe's: less choice, more trust",
+    headline:
+      "Trader Joe's doesn't win despite giving you less. It wins because it does the choosing for you.",
+    summary:
+      "A shorter shelf only feels like a gift if you trust whoever did the cutting. What a 660-store chain can teach anyone building a product.",
+    readMinutes: 3,
+    tags: ["BehaviouralScience", "ConsumerPsychology", "Retail", "ProductStrategy"],
+    linkedinUrl: "https://www.linkedin.com/company/psyfilab/posts/",
+    cover: `${dir}/l1.jpeg`,
+    images: Array.from({ length: 9 }, (_, i) => `${dir}/l${i + 1}.jpeg`),
+    slides: [
+      {
+        kind: "cover",
+        number: "13",
+        title: ["Trader", "Joe's"],
+        years: "1967 - now",
+        hook: "What happens when a store gives you less, and you love it more?",
+      },
+      {
+        kind: "timeline",
+        label: "What actually happened",
+        rows: [
+          { big: "1967", text: "First store opens in Pasadena.", tone: "ink" },
+          { big: "1972", text: "First own-label product: granola.", tone: "coral" },
+          {
+            big: "2026",
+            text: "~{660} stores. Still no online orders or loyalty app.",
+            tone: "torn",
+          },
+        ],
+        note: "fewer options. louder fans.",
+        lead: "The strategy is said out loud.",
+        text: "On its own podcast, Trader Joe's said the in-store treasure hunt can't be copied online. So: no search bar.",
+      },
+      {
+        kind: "reveal",
+        before: { note: "what it seemed to offer", text: "Want *fewer* {{options?}}" },
+        after: {
+          note: "what it was really asking",
+          text: "Will you let *someone else* ((choose)) for you?",
+          aside: "(that's trust, not a smaller shelf)",
+        },
+        prompt: "Tap to see what it was really asking",
+      },
+      {
+        kind: "stack",
+        label: "You already did these",
+        lines: ["{{Compare it.}}", "Price it.", "{{Clip it.}}", "~~Trust it?~~"],
+        note: "...isn't that my job?",
+        lead: "Old routines run on comparing.",
+        text: "A shorter shelf only feels like a gift if you trust whoever did the cutting. Without that trust, less choice just feels like less.",
+      },
+      {
+        kind: "question",
+        n: 1,
+        q: "Did fewer options make choosing easier?",
+        headline: "Six jams sold. Twenty-four barely did.",
+        body: "In a 2000 study (not at TJ's), 30% of tasters at a 6-jam table bought a jar. At 24 jams, 3% did. That's **choice overload**, but later meta-analyses found the effect is fragile and depends on context.",
+        chart: {
+          type: "jars",
+          caption: "of tasters bought a jar",
+          options: [
+            { label: "6 jams", count: 6, value: 30 },
+            { label: "24 jams", count: 24, value: 3 },
+          ],
+        },
+      },
+      {
+        kind: "question",
+        n: 2,
+        q: "Who was doing the choosing?",
+        headline: "Curated ≠ limited.",
+        body: "By the company's own count, over 80% of the shelf is its own label. One house version of most things means the store's taste stands in for yours.",
+        chart: { type: "ring", value: 80, prefix: "80%+", label: "of the shelf is its own label" },
+      },
+      {
+        kind: "question",
+        n: 3,
+        q: "Why does it feel like a treasure hunt?",
+        headline: "Here today, gone next season.",
+        groups: [
+          ["New items land every week.", "Seasonal ones vanish.", "Favourites can get cut."],
+          ["Scarcity makes you browse.", "Losing a favourite stings.", "That's the price of the hunt."],
+        ],
+      },
+      {
+        kind: "question",
+        n: 4,
+        q: "What did it refuse to hand back?",
+        headline: "Some convenience is a chore in disguise.",
+        body: "No self-checkout. Its CEO's verdict: self-checkout is **work**. The store kept the chore. You kept the browsing.",
+        chart: {
+          type: "switch",
+          prompt: "Try it",
+          options: [
+            { label: "Effort you choose", result: "feels like play." },
+            { label: "Effort you're handed", result: "feels like homework." },
+          ],
+        },
+        note: "sound familiar? (see No. 11)",
+      },
+      {
+        kind: "takeaway",
+        lines: [
+          "More choice isn't automatically more [[value.]]",
+          "It has to feel like *help*, not [[homework.]]",
+        ],
+        text: "Curation is part of why TJ's works. Trust is what makes curation work.",
+        note: "(save this before your next feature list)",
+      },
+    ],
+    article: [
+      "Trader Joe's doesn't win despite giving you less. It wins because it does the choosing for you.",
+      "The first store opened in Pasadena in 1967. Today there are about 660. There's still no online ordering, no loyalty app, and no self-checkout.",
+      "More choice sounds like more value. But in a well-known 2000 study, 30% of shoppers at a 6-jam table bought a jar. At 24 jams, only 3% did. Later research found the effect depends on context. Still, the point holds: a longer shelf can feel like homework.",
+      "A shorter shelf only feels like a gift if you trust whoever did the cutting. More than 80% of what Trader Joe's sells is its own label. One house version of most things means the store's taste stands in for yours, and that only works if you trust it.",
+      "It also keeps the shelf moving. New items arrive every week, seasonal ones disappear, and favourites can get cut. That scarcity turns shopping into a treasure hunt, though losing a favourite is the price of it.",
+      "And it decides which effort to keep. Its CEO has called self-checkout work, so the store kept that chore and left you the browsing. Effort you choose feels like play. Effort you're handed feels like homework.",
+      "Less choice. More trust.",
+      "The takeaway for anyone building a product: more options aren't automatically more value. Curation has to feel like help, not homework.",
+    ],
+  },
+  {
+    slug: "coca-cola",
+    kind: "Deep dive",
+    number: "12",
+    title: "Coca-Cola",
+    seoTitle: "New Coke: better taste, worse feeling",
+    headline:
+      "New Coke didn't fail because people disliked the taste. In blind tests, most preferred it. It failed because people were being asked to give up the one they grew up with.",
+    summary:
+      "A behavioural science lens on New Coke (1985): why a better product can still feel like a loss.",
+    readMinutes: 3,
+    tags: ["BehavioralScience", "ConsumerPsychology", "Marketing", "ProductManagement", "Branding"],
+    linkedinUrl: "https://www.linkedin.com/company/psyfilab/posts/",
+    cover: `${cocaDir}/a1.jpeg`,
+    images: Array.from({ length: 9 }, (_, i) => `${cocaDir}/a${i + 1}.jpeg`),
+    heavy: true,
+    slides: [
+      {
+        kind: "cover",
+        dark: false,
+        number: "12",
+        title: ["Coca-", "Cola"],
+        years: "1985",
+        yearsAt: "top",
+        hook: "What happens when a better product feels like a loss?",
+      },
+      {
+        kind: "timeline",
+        label: "What actually happened",
+        bigSize: 120,
+        rows: [
+          {
+            big: "APR",
+            text: "Replaces its 99-year-old formula. Taste tests favour the new one.",
+            tone: "ink",
+          },
+          { big: "JUN", text: "Hotline calls jump from {400} a day to {1,500}.", tone: "coral" },
+          { big: "JUL", text: "The original returns as Coca-Cola Classic.", tone: "torn" },
+        ],
+        note: "better taste. worse feeling.",
+        lead: "The diagnosis came with the reversal.",
+        text: "Coke's president admitted the research couldn't measure how attached people were to the original.",
+      },
+      {
+        kind: "reveal",
+        dark: false,
+        before: { note: "what it seemed to offer", text: "Want a *better* {{taste?}}" },
+        after: {
+          note: "what it was really asking",
+          text: "Will you give up the Coke *you* ((grew up with?))",
+          aside: "(that's a loss, not an upgrade)",
+        },
+        prompt: "Tap to see what it was really asking",
+      },
+      {
+        kind: "stack",
+        dark: false,
+        label: "You already had these",
+        lines: ["{{First sips.}}", "Summers.", "{{Family meals.}}", "~~New formula?~~"],
+        note: "...who asked for a new memory?",
+        lead: "Familiar things run on feeling, not features.",
+        text: "A change has to feel like a gain, not like something being taken away.",
+      },
+      {
+        kind: "question",
+        dark: false,
+        n: 1,
+        q: "Did people lose more than they gained?",
+        headline: "Losses feel bigger than gains.",
+        body: "A slightly sweeter taste was a small gain. Losing the Coke people grew up with was a big loss. That imbalance has a name: **loss aversion**.",
+        chart: {
+          type: "balance",
+          left: "A sweeter sip",
+          right: "The Coke they grew up with",
+          prompt: "Tap to weigh it",
+        },
+      },
+      {
+        kind: "question",
+        dark: false,
+        n: 2,
+        q: "Did people feel they owned it?",
+        headline: "Owned ≠ owned by.",
+        body: "Coke owned the recipe. Drinkers felt the drink was theirs. We value what feels like ours, so a change can feel like something was taken. That's **psychological ownership**.",
+        chart: {
+          type: "switch",
+          prompt: "Who owned it?",
+          options: [
+            { label: "On paper", result: "Coke's recipe." },
+            { label: "In people's minds", result: "Their drink." },
+          ],
+        },
+      },
+      {
+        kind: "question",
+        dark: false,
+        n: 3,
+        q: "Was the choice taken away?",
+        headline: "Remove a choice, and people want it more.",
+        body: "Coke didn't add a new option. It replaced the old one. When people lose a freedom, they push to get it back, even if the replacement is better. That's **reactance**.",
+        chart: { type: "count", value: 79, suffix: " days", label: "of pushing back" },
+      },
+      {
+        kind: "question",
+        dark: false,
+        n: 4,
+        q: "Did the research measure the feeling?",
+        headline: "A sip isn't a story.",
+        body: "Taste tests were built to measure which sip people preferred. Memories, identity, and habit were underweighted in the scores.",
+        chart: {
+          type: "switch",
+          prompt: "Try it",
+          options: [
+            { label: "What it measured", result: "which sip won." },
+            { label: "What it missed", result: "memory, identity, habit." },
+          ],
+        },
+        note: "often: the feeling wins",
+      },
+      {
+        kind: "takeaway",
+        lines: [
+          "A better product isn't automatically an [[upgrade.]]",
+          "It has to feel like a *gain*, not a [[loss.]]",
+        ],
+        note: "(save this before your next relaunch)",
+      },
+    ],
+    article: [
+      "New Coke didn't fail because people disliked the taste. In blind tests, most preferred it. It failed because people were being asked to give up the one they grew up with.",
+      "In April 1985, Coca-Cola replaced its 99-year-old formula. The research backed the move. By June, hotline calls had climbed from around 400 a day to 1,500. Seventy-nine days after launch, the original was back as Coca-Cola Classic.",
+      "A slightly sweeter sip was a small gain. Losing something familiar was a big loss, and losses tend to weigh more than gains. The drink also didn't feel like Coke's to change. The company owned the recipe, but drinkers felt the drink was theirs.",
+      "And Coke didn't add a new option. It replaced the old one. When people lose a choice, they often want it more, even if the replacement is better on paper.",
+      "The taste tests were built to measure which sip people preferred. Memories, identity and habit were underweighted. Coke's president later admitted the research couldn't measure how attached people were to the original.",
+      "Better taste. Worse feeling.",
+      "The takeaway for anyone planning a relaunch: a better product isn't automatically an upgrade. It has to feel like a gain, not a loss.",
+    ],
+  },
+  {
+    slug: "ikea",
+    kind: "Deep dive",
+    number: "11",
+    title: "IKEA Japan",
+    seoTitle: "IKEA Japan: same brand, new homework",
+    headline:
+      "IKEA didn't leave Japan in 1986 because people disliked the furniture. They left because customers didn't want the job that came with it.",
+    summary:
+      "Why IKEA left Japan in 1986, and what changed when it came back: effort only feels like pride when it's chosen.",
+    readMinutes: 3,
+    tags: ["BehaviouralScience", "ConsumerPsychology", "MarketEntry", "GoToMarket", "Branding"],
+    linkedinUrl: "https://www.linkedin.com/company/psyfilab/posts/",
+    cover: `${ikeaDir}/b1.jpeg`,
+    images: Array.from({ length: 9 }, (_, i) => `${ikeaDir}/b${i + 1}.jpeg`),
+    heavy: true,
+    slides: [
+      {
+        kind: "cover",
+        number: "11",
+        title: ["IKEA", "Japan"],
+        years: "1974 - 1986",
+        yearsAt: "top",
+        hook: "What happens when the thing customers love in one country is a chore in another?",
+      },
+      {
+        kind: "timeline",
+        dark: true,
+        label: "What actually happened",
+        bigSize: 116,
+        rows: [
+          { big: "1974", text: "Enters Japan through a joint venture.", tone: "ink" },
+          { big: "1986", text: "Exits after years of poor sales.", tone: "coral" },
+          { big: "2006", text: "Comes back. Opens in Funabashi.", tone: "torn" },
+        ],
+        note: "same furniture. different homes.",
+        lead: "The diagnosis came later.",
+        text: "In 2006, IKEA Japan's CEO said customers back then weren't ready to drive furniture home and assemble it themselves.",
+      },
+      {
+        kind: "reveal",
+        before: { note: "what it seemed to offer", text: "Want a *stylish* {{home?}}" },
+        after: {
+          note: "what it was really asking",
+          text: "Will you drive *it home* and ((build it)) yourself?",
+          aside: "(that's a whole new weekend)",
+        },
+        prompt: "Tap to see what it was really asking",
+      },
+      {
+        kind: "stack",
+        label: "You already did these",
+        lines: ["{{Pick it.}}", "Pay for it.", "{{Wait for it.}}", "~~Build it?~~"],
+        note: "...isn't that the shop's job?",
+        lead: "Old routines run on autopilot.",
+        text: "A new step has to feel like a gain, not like the shop's job handed back to you.",
+      },
+      {
+        kind: "question",
+        n: 1,
+        q: "Does the IKEA effect work everywhere?",
+        headline: "Effort feels like pride only when it's chosen.",
+        body: "We tend to value what we build ourselves. But when building is a demand, not a choice, it isn't pride. It's labour.",
+        chart: {
+          type: "switch",
+          prompt: "Try it",
+          options: [
+            { label: "Effort you choose", result: "feels like pride." },
+            { label: "Effort you're handed", result: "feels like labour." },
+          ],
+        },
+      },
+      {
+        kind: "question",
+        n: 2,
+        q: "Did the furniture fit the home?",
+        headline: "Designed ≠ designed for.",
+        body: "Pieces built around one idea of a home had to compete with how space works in another. A great product in the wrong room is just in the way.",
+        chart: {
+          type: "switch",
+          prompt: "Try it",
+          options: [
+            { label: "The right room", result: "a great product." },
+            { label: "The wrong room", result: "just in the way." },
+          ],
+        },
+      },
+      {
+        kind: "question",
+        n: 3,
+        q: "Who was doing the work?",
+        headline: "Every saving brings a chore.",
+        groups: [["Drive it home.", "Carry it in.", "Build it yourself."]],
+      },
+      {
+        kind: "question",
+        n: 4,
+        q: "What changed when IKEA came back?",
+        headline: "Same brand. New homework.",
+        body: "Before returning, IKEA visited Japanese homes and rebuilt its range around **“small space living”**: sofa beds, two-seater sofas, storage boxes.",
+        note: "this time, the research came first",
+      },
+      {
+        kind: "takeaway",
+        dark: false,
+        lines: [
+          "Loyalty in one market isn't automatically [[portable.]]",
+          "It has to *fit* the routines people already [[have.]]",
+        ],
+        note: "(save this before your next market launch)",
+      },
+    ],
+    article: [
+      "IKEA didn't leave Japan in 1986 because people disliked the furniture. They left because customers didn't want the job that came with it.",
+      "In 1974, IKEA entered Japan with the same model that worked everywhere else. Pick it. Pay for it. Wait for it. Drive it home. Build it yourself.",
+      "Elsewhere, that last step had become part of the appeal. We value what we build ourselves. But effort only feels like pride when it's chosen. In Japan, it felt like the shop's work being handed back to the customer.",
+      "The furniture had a fit problem too. Pieces designed around one idea of a home had to compete with how space works in a Japanese apartment. A great product in the wrong room is just in the way.",
+      "Twelve years later, IKEA exited.",
+      "When it came back in 2006, the research came first. The team visited Japanese homes and rebuilt the range around small-space living: sofa beds, two-seater sofas, storage boxes.",
+      "Same brand. New homework.",
+      "The takeaway for anyone planning a launch: loyalty in one market isn't automatically portable. Your product has to fit the routines people already have, not ask them to build new ones.",
+    ],
+  },
+  {
+    slug: "nike-fuelband",
+    kind: "Deep dive",
+    number: "01",
+    title: "Nike FuelBand",
+    seoTitle: "Nike FuelBand: when the metric means nothing to the person measuring",
+    headline:
+      "FuelBand was one of the first wearables to make daily tracking mainstream. Its single score, Fuel, shows why a metric has to mean something to the person measuring it.",
+    summary:
+      "Launched 2012, gone by 2015. Why a brand-new unit has to earn its meaning before it can motivate anyone.",
+    readMinutes: 3,
+    tags: ["BehaviouralDesign", "ProductDesign", "UXDesign", "ProductManagement"],
+    linkedinUrl: "https://www.linkedin.com/company/psyfilab/posts/",
+    cover: `${nikeDir}/c1.jpeg`,
+    images: Array.from({ length: 9 }, (_, i) => `${nikeDir}/c${i + 1}.jpeg`),
+    heavy: true,
+    slides: [
+      {
+        kind: "cover",
+        number: "01",
+        title: ["Nike", "FuelBand"],
+        years: "2012 - 2015",
+        hook: "What happens when the thing you ask people to measure doesn't mean anything to them?",
+      },
+      {
+        kind: "timeline",
+        label: "What we know",
+        rows: [
+          {
+            big: "2012",
+            text: "Launches. A wristband that turns how much you move into one score: NikeFuel.",
+            tone: "ink",
+          },
+          { big: "2015", text: "Gone.", tone: "coral" },
+        ],
+        note: "← this one",
+        lead: "One criticism is the one behavioural designers should study:",
+        text: "“Fuel Points” didn't map onto activities users already understood.",
+      },
+      {
+        kind: "reveal",
+        before: { note: "what it seemed to ask", text: "Will *you* {{exercise?}}" },
+        after: {
+          note: "what it was really asking",
+          text: "Will you learn a *whole new* ((way to measure)) exercise?",
+          aside: "(that's a behavioural leap)",
+        },
+        prompt: "Tap to see what it was really asking",
+      },
+      {
+        kind: "stack",
+        label: "You already knew these",
+        lines: ["{{Steps.}}", "Kilometres.", "{{Calories.}}", "~~Fuel?~~"],
+        note: "...what is a Fuel, exactly?",
+        lead: "Familiar units arrive with meaning built in.",
+        text: "A brand-new unit has to earn that meaning before it can motivate anyone.",
+      },
+      {
+        kind: "question",
+        n: 1,
+        q: "Did users know what they were rewarded for?",
+        headline: "A reward only motivates if you can trace it.",
+        body: "If you can't connect an action to the points it earned, the points stop steering behaviour. They just become a number that goes up.",
+        chart: {
+          type: "switch",
+          prompt: "Try it",
+          options: [
+            { label: "Points you can trace", result: "steer behaviour." },
+            { label: "Points you can't", result: "just a number that goes up." },
+          ],
+        },
+      },
+      {
+        kind: "question",
+        n: 2,
+        q: "Was the metric psychologically meaningful?",
+        headline: "Measurable ≠ meaningful.",
+        body: "10,000 steps means something. So does a 5K. A number motivates when it connects to a story people already carry about themselves.",
+        chart: {
+          type: "switch",
+          prompt: "Try it",
+          options: [
+            { label: "A number with a story", result: "motivates." },
+            { label: "A number without one", result: "is just measurable." },
+          ],
+        },
+      },
+      {
+        kind: "question",
+        n: 3,
+        q: "Did it fit existing fitness habits?",
+        headline: "New tools ride on old routines.",
+        groups: [
+          [
+            "Runners already had pace and distance.",
+            "Gym-goers already had sets and reps.",
+            "Fuel asked both to care about a third number.",
+          ],
+        ],
+      },
+      {
+        kind: "question",
+        n: 4,
+        q: "Was there enough value behind the switch?",
+        headline: "Every behaviour change has a price.",
+        body: "The user isn't asking *“is this better?”* They're asking *“is it better enough to relearn how I track my progress?”*",
+        note: "usually: not enough",
+      },
+      {
+        kind: "takeaway",
+        dark: true,
+        lines: [
+          "A metric isn't useful just because it's [[measurable.]]",
+          "It has to *mean* something to the person measuring [[it.]]",
+        ],
+        note: "(save this before you ship your next metric)",
+      },
+    ],
+    article: [
+      "Nike FuelBand was one of the first wearables to make daily activity tracking mainstream. Looking back at it, there's a lot to learn about how people relate to metrics.",
+      "FuelBand introduced “Fuel”, a single score meant to measure all kinds of movement equally. It was an ambitious idea. The challenge was that people already had steps, kilometres and calories, units they understood and cared about. A new unit had to earn that meaning from scratch.",
+      "A metric changes behaviour when it matters to the person being measured. It helps when it connects to a goal they already have, or shows clearly how their actions turn into the number.",
+      "Switching also has a cost. People ask, “Is this worth relearning how I track progress?” A new metric earns that switch when it shows them something their old one couldn't, and they can see it early on.",
+      "FuelBand helped shape the wearables that came after it, and its story is a useful one for anyone designing how progress gets measured.",
+    ],
+  },
+];
+
+export function getPost(slug: string) {
+  return POSTS.find((p) => p.slug === slug);
+}

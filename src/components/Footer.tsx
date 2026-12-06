@@ -28,6 +28,7 @@ const COLUMNS = [
       { label: "Evidence", href: "/evidence" },
       { label: "Partners", href: "/partners" },
       { label: "Team", href: "/team" },
+      { label: "Blog", href: "/blog" },
       { label: "Contact", href: "/contact" },
     ],
   },

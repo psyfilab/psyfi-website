@@ -16,6 +16,7 @@ const NAV = [
   { label: "Markets", href: "/markets" },
   { label: "Evidence", href: "/evidence" },
   { label: "Team", href: "/team" },
+  { label: "Blog", href: "/blog" },
 ];
 
 export function Header() {
@@ -26,9 +27,8 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur-md transition-shadow duration-300 ${
-        scrolled ? "shadow-[0_10px_30px_-20px_rgba(26,11,42,0.35)]" : ""
-      }`}
+      className={`sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur-md transition-shadow duration-300 ${scrolled ? "shadow-[0_10px_30px_-20px_rgba(26,11,42,0.35)]" : ""
+        }`}
     >
       <Container className="grid h-[72px] grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr]">
         <SiteLink href="/" aria-label="PsyFi home" className="justify-self-start">
@@ -37,21 +37,19 @@ export function Header() {
 
         <nav className="hidden items-center gap-8 md:flex">
           {NAV.map(({ label, href }) => {
-            const active = pathname === href;
+            const active = pathname === href || (href === "/blog" && pathname.startsWith("/blog/"));
             return (
               <SiteLink
                 key={label}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`group relative py-1 text-[15px] font-medium transition-colors hover:text-plum ${
-                  active ? "text-plum" : "text-nav"
-                }`}
+                className={`group relative py-1 text-[15px] font-medium transition-colors hover:text-plum ${active ? "text-plum" : "text-nav"
+                  }`}
               >
                 {label}
                 <span
-                  className={`absolute inset-x-0 -bottom-0.5 h-px origin-left bg-coral transition-transform duration-300 group-hover:scale-x-100 ${
-                    active ? "scale-x-100" : "scale-x-0"
-                  }`}
+                  className={`absolute inset-x-0 -bottom-0.5 h-px origin-left bg-coral transition-transform duration-300 group-hover:scale-x-100 ${active ? "scale-x-100" : "scale-x-0"
+                    }`}
                 />
               </SiteLink>
             );
