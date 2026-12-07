@@ -14,15 +14,35 @@ export function PostPage({ post }: { post: Post }) {
     <article>
       <section className="bg-white pb-10 pt-10 md:pb-14 md:pt-14">
         <Container>
-          <nav aria-label="Breadcrumb" className="font-mono text-[12px] uppercase tracking-[0.1em] text-faint">
-            <Link href="/blog" className="transition-colors hover:text-coral-ink">
-              Blog
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Link
+              href="/blog"
+              className="group inline-flex items-center gap-2 rounded-full border border-line bg-white py-2 pl-3 pr-4 text-[14px] font-medium text-nav transition hover:border-plum hover:text-plum active:scale-95"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden
+                className="size-4 transition-transform duration-200 group-hover:-translate-x-1"
+              >
+                <path d="M19 12H5M11 6l-6 6 6 6" />
+              </svg>
+              All stories
             </Link>
-            <span className="mx-2">/</span>
-            <span>
-              {post.kind} No. {post.number}
-            </span>
-          </nav>
+            <nav aria-label="Breadcrumb" className="font-mono text-[12px] uppercase tracking-[0.1em] text-faint">
+              <Link href="/blog" className="transition-colors hover:text-coral-ink">
+                Blog
+              </Link>
+              <span className="mx-2">/</span>
+              <span>
+                {post.kind} No. {post.number}
+              </span>
+            </nav>
+          </div>
           <h1 className="mt-5 max-w-[860px] text-[clamp(2.1rem,5vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.03em] text-ink [font-family:var(--font-heading)]">
             {post.seoTitle}
           </h1>
