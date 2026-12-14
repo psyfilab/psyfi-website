@@ -91,8 +91,126 @@ const dir = "/blog/trader-joes";
 const cocaDir = "/blog/cocacola";
 const ikeaDir = "/blog/ikea";
 const nikeDir = "/blog/nike";
+const costcoDir = "/blog/costco";
 
 export const POSTS: Post[] = [
+  {
+    slug: "costco-hot-dog",
+    kind: "Deep dive",
+    number: "14",
+    title: "Costco Hot Dog",
+    seoTitle: "Costco's $1.50 hot dog: a promise about every other price",
+    headline:
+      "Costco's $1.50 hot dog isn't really a lunch deal. It's a promise about every other price in the store.",
+    summary:
+      "The combo launched at $1.50 in 1985 and is still $1.50. Why a price that never moves vouches for the rest.",
+    readMinutes: 3,
+    tags: ["BehaviouralScience", "ConsumerPsychology", "Pricing", "Retail", "Branding"],
+    linkedinUrl: "https://www.linkedin.com/company/psyfilab/posts/",
+    cover: `${costcoDir}/c1.jpeg`,
+    images: Array.from({ length: 9 }, (_, i) => `${costcoDir}/c${i + 1}.jpeg`),
+    heavy: true,
+    slides: [
+      {
+        kind: "cover",
+        number: "14",
+        title: ["Costco", "Hot Dog"],
+        years: "1985 - now",
+        hook: "What happens when a price refuses to move?",
+      },
+      {
+        kind: "timeline",
+        label: "What actually happened",
+        rows: [
+          { big: "1985", text: "Hot dog and soda combo launches at $1.50.", tone: "ink" },
+          {
+            big: "2024",
+            text: "Membership fee rises to $65. The combo stays $1.50.",
+            tone: "coral",
+          },
+          { big: "2025", text: "{245} million combos sold. Its best year yet.", tone: "torn" },
+        ],
+        note: "one price moved. one never will.",
+        lead: "The rule came from the top.",
+        text: "When Craig Jelinek told co-founder Jim Sinegal the combo was losing money, the reply: don't raise it. Figure it out.",
+      },
+      {
+        kind: "reveal",
+        before: { note: "what it seemed to offer", text: "Want a *cheap* {{lunch?}}" },
+        after: {
+          note: "what it was really asking",
+          text: "Will you trust *every other* ((price in here?))",
+          aside: "(that's a promise, not a promo)",
+        },
+        prompt: "Tap to see what it was really asking",
+      },
+      {
+        kind: "stack",
+        label: "You already knew these",
+        lines: ["{{Rent.}}", "Bills.", "{{Groceries.}}", "~~$1.50?~~"],
+        note: "...wait, still that price?",
+        lead: "Everything else keeps climbing.",
+        text: "A price that never moves becomes the one you remember, and it quietly vouches for the rest.",
+      },
+      {
+        kind: "question",
+        n: 1,
+        q: "Was it a product, or a proof?",
+        headline: "One price speaks for thousands.",
+        body: "Shoppers can't check every price in a warehouse. They judge the whole store by the few they remember. That's **price image**.",
+      },
+      {
+        kind: "question",
+        n: 2,
+        q: "Why not raise it with inflation?",
+        headline: "Fair ≠ justified.",
+        body: "Adjusted for inflation, the combo would cost about $4.65 today. But shoppers don't compare to inflation. They compare to $1.50. Any rise reads as a loss from their **reference price**.",
+        chart: {
+          type: "switch",
+          prompt: "Try it",
+          options: [
+            { label: "Compare to inflation", result: "about $4.65 today." },
+            { label: "Compare to $1.50", result: "any rise reads as a loss." },
+          ],
+        },
+      },
+      {
+        kind: "question",
+        n: 3,
+        q: "Who paid to keep the promise?",
+        headline: "Cheap at the counter ≠ free.",
+        body: "Rather than touch the price, Costco built its own hot dog plants and limited the food court to members. Once a promise is public, breaking it costs more than keeping it. That's **commitment and consistency**.",
+        note: "40 years of figuring it out",
+      },
+      {
+        kind: "question",
+        n: 4,
+        q: "What did the hot dog protect?",
+        headline: "A kept promise is a signal.",
+        body: "In 2024 the membership fee rose for the first time in seven years. The $1.50 combo didn't. Holding one price, at a cost, makes the rest easier to believe. That's **costly signalling**.",
+        note: "often: the hot dog is the receipt",
+      },
+      {
+        kind: "takeaway",
+        dark: true,
+        lines: [
+          "A low price isn't automatically a [[signal.]]",
+          "It has to feel like a *promise*, not a [[promo.]]",
+        ],
+        note: "(save this before your next price change)",
+      },
+    ],
+    article: [
+      "Costco's $1.50 hot dog isn't really a lunch deal. It's a promise about every other price in the store.",
+      "The hot dog and soda combo launched in 1985 at $1.50. It's still $1.50. When Craig Jelinek told co-founder Jim Sinegal the combo was losing money, the reply was simple: don't raise it. Figure it out.",
+      "Shoppers can't check every price in a warehouse. They judge the whole store by the few they remember. A price that never moves becomes the one everyone quotes, and it quietly vouches for the rest.",
+      "Raising it with inflation would have been fair. Adjusted, the combo would cost about $4.65 today. But shoppers don't compare to inflation. They compare to $1.50, and any rise reads as a loss.",
+      "So Costco paid to keep it. It built its own hot dog plants and limited the food court to members. Once a promise is public, breaking it costs more than keeping it.",
+      "And the promise protects something bigger. In 2024 the membership fee rose to $65, the first increase in seven years. The combo didn't move. Holding one price, at a cost, makes the other one easier to accept.",
+      "One price moved. One never will.",
+      "The takeaway for anyone setting prices: a low price isn't automatically a signal. It has to feel like a promise, not a promo.",
+    ],
+  },
   {
     slug: "trader-joes",
     kind: "Deep dive",
