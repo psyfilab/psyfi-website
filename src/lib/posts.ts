@@ -94,7 +94,7 @@ const nikeDir = "/blog/nike";
 const costcoDir = "/blog/costco";
 const ferrariDir = "/blog/ferrari";
 
-export const POSTS: Post[] = [
+const RAW_POSTS: Post[] = [
   {
     slug: "ferrari",
     kind: "Deep dive",
@@ -849,6 +849,20 @@ export const POSTS: Post[] = [
     ],
   },
 ];
+
+/** Posts whose slides are cream (light) apart from the dark takeaway. */
+const LIGHT_POSTS = ["costco-hot-dog", "nike-fuelband"];
+
+export const POSTS: Post[] = RAW_POSTS.map((p) =>
+  LIGHT_POSTS.includes(p.slug)
+    ? {
+      ...p,
+      slides: p.slides.map((s) =>
+        s.kind !== "takeaway" && s.dark === undefined ? { ...s, dark: false } : s,
+      ),
+    }
+    : p,
+);
 
 export function getPost(slug: string) {
   return POSTS.find((p) => p.slug === slug);

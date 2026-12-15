@@ -217,7 +217,7 @@ function Frame({
         }`}
     >
       <div className="absolute" style={{ left: u(96), top: u(62), width: u(150) }}>
-        <Logo onDark={dark} className="h-auto w-full" />
+        <Logo className={`h-auto w-full ${dark ? "[filter:url(#psyfi-on-dark)]" : ""}`} />
       </div>
       <span
         className="absolute inline-flex items-center justify-center rounded-full border-solid font-bold uppercase"
@@ -981,6 +981,33 @@ export function Story({ post }: { post: Post }) {
 
   return (
     <div className="w-full">
+      {/* Logo on dark slides: the plum letters turn white, the coral y and dot stay coral */}
+      <svg width="0" height="0" className="absolute" aria-hidden focusable="false">
+        <defs>
+          <filter id="psyfi-on-dark" colorInterpolationFilters="sRGB">
+            <feComponentTransfer in="SourceGraphic" result="dark">
+              <feFuncR type="table" tableValues="1 1 0 0" />
+            </feComponentTransfer>
+            <feColorMatrix
+              in="dark"
+              type="matrix"
+              values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1"
+              result="mask"
+            />
+            <feComposite
+              in="SourceGraphic"
+              in2="mask"
+              operator="arithmetic"
+              k1="-1"
+              k2="1"
+              k3="1"
+              k4="0"
+              result="mixed"
+            />
+            <feComposite in="mixed" in2="SourceAlpha" operator="in" />
+          </filter>
+        </defs>
+      </svg>
       <div className="relative">
         <div
           ref={scroller}
