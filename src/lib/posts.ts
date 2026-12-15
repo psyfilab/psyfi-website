@@ -92,8 +92,131 @@ const cocaDir = "/blog/cocacola";
 const ikeaDir = "/blog/ikea";
 const nikeDir = "/blog/nike";
 const costcoDir = "/blog/costco";
+const ferrariDir = "/blog/ferrari";
 
 export const POSTS: Post[] = [
+  {
+    slug: "ferrari",
+    kind: "Deep dive",
+    number: "15",
+    title: "Ferrari One Less",
+    seoTitle: "Ferrari builds one car fewer than the market wants. On purpose.",
+    headline:
+      "Ferrari doesn't lose sales by building too few cars. It builds too few cars on purpose.",
+    summary:
+      "112 fewer cars delivered, and net profit still rose. Why saying no can feel like an invitation.",
+    readMinutes: 3,
+    tags: ["BehaviouralScience", "ConsumerPsychology", "LuxuryBranding", "Pricing", "Branding"],
+    linkedinUrl: "https://www.linkedin.com/company/psyfilab/posts/",
+    cover: `${ferrariDir}/f1.jpeg`,
+    images: Array.from({ length: 9 }, (_, i) => `${ferrariDir}/f${i + 1}.jpeg`),
+    heavy: true,
+    slides: [
+      {
+        kind: "cover",
+        dark: true,
+        number: "15",
+        title: ["Ferrari", "One Less"],
+        years: "1947 - now",
+        hook: "What happens when a brand sells you less than you want?",
+      },
+      {
+        kind: "timeline",
+        dark: true,
+        label: "What actually happened",
+        rows: [
+          { big: "2024", text: "{13,752} cars shipped. A record year.", tone: "ink" },
+          { big: "2025", text: "{112} fewer cars delivered. On purpose.", tone: "coral" },
+          { big: "2026", text: "Orders already booked into 2027.", tone: "torn" },
+        ],
+        note: "fewer cars. more profit.",
+        lead: "The rule is said out loud.",
+        text: "Ferrari's bosses keep repeating a line credited to its founder: always build one car fewer than the market wants.",
+      },
+      {
+        kind: "reveal",
+        dark: true,
+        before: { note: "what it seemed to offer", text: "Want a *faster* {{car?}}" },
+        after: {
+          note: "what it was really asking",
+          text: "Will you *wait* to be ((chosen?))",
+          aside: "(that's a club, not a purchase)",
+        },
+        prompt: "Tap to see what it was really asking",
+      },
+      {
+        kind: "stack",
+        dark: true,
+        label: "You already did these",
+        lines: ["{{Want it.}}", "Order it.", "{{Pay for it.}}", "~~Wait years?~~"],
+        note: "...and still say thank you?",
+        lead: "Normal shopping runs on now.",
+        text: "Ferrari turns the wait itself into part of what you're buying.",
+      },
+      {
+        kind: "question",
+        dark: true,
+        n: 1,
+        q: "Does less supply create more desire?",
+        headline: "Hard to get = worth getting.",
+        body: "We assume rare things are better, and we want them more when they might run out. That's the **scarcity principle**.",
+      },
+      {
+        kind: "question",
+        dark: true,
+        n: 2,
+        q: "Who decides who gets one?",
+        headline: "Invited ≠ just bought.",
+        body: "Special series and limited supercars are sold by invitation, usually to clients with a history with the brand. Being picked becomes part of the prize. That's **status signalling**.",
+      },
+      {
+        kind: "question",
+        dark: true,
+        n: 3,
+        q: "Why not just build more?",
+        headline: "Volume ≠ value.",
+        body: "In 2025 Ferrari delivered 112 fewer cars than the year before, yet net profit rose 5% to €1.6 billion. Each car is worth more when fewer exist. That's the **scarcity premium**.",
+        chart: {
+          type: "switch",
+          prompt: "Try it",
+          options: [
+            { label: "More cars", result: "each worth less." },
+            { label: "Fewer cars", result: "each worth more." },
+          ],
+        },
+        note: "fewer cars, fatter margins",
+      },
+      {
+        kind: "question",
+        dark: true,
+        n: 4,
+        q: "What does the wait do to the owner?",
+        headline: "The wait is part of the product.",
+        body: "Months of looking forward raise the value of the day the car arrives. We enjoy what we've waited for more, and we talk about it. That's **anticipatory utility**.",
+        note: "often: the wait is the ad",
+      },
+      {
+        kind: "takeaway",
+        dark: false,
+        lines: [
+          "Saying no isn't automatically losing a [[sale.]]",
+          "It has to feel like an *invitation*, not a [[rejection.]]",
+        ],
+        note: "(save this before your next launch)",
+      },
+    ],
+    article: [
+      "Ferrari doesn't lose sales by building too few cars. It builds too few cars on purpose.",
+      "Its bosses keep repeating a line credited to the founder: always build one car fewer than the market wants. In 2024, Ferrari shipped a record 13,752 cars. In 2025, it delivered 112 fewer. Orders are already booked into 2027.",
+      "Normal shopping runs on now. Want it, order it, get it. Ferrari turns the wait itself into part of what you're buying.",
+      "It starts with scarcity. We assume rare things are better, and we want them more when they might run out. Hard to get starts to feel like worth getting.",
+      "Then there's who gets one. Special series and limited supercars are sold by invitation, usually to clients with a history with the brand. Being picked becomes part of the prize.",
+      "And the numbers back it up. Fewer cars in 2025, yet net profit rose 5% to €1.6 billion. Each car is worth more when fewer exist.",
+      "Even the wait does work. Months of looking forward raise the value of the day the car arrives, and owners talk about it while they wait.",
+      "Fewer cars. More profit.",
+      "The takeaway for anyone planning a launch: saying no isn't automatically losing a sale. It has to feel like an invitation, not a rejection.",
+    ],
+  },
   {
     slug: "costco-hot-dog",
     kind: "Deep dive",
