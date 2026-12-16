@@ -11,8 +11,8 @@ import { SiteLink } from "./SiteLink";
 import { normalizePath } from "@/lib/routes";
 
 const NAV = [
-  { label: "Method", href: "/method" },
   { label: "Product", href: "/product" },
+  { label: "Process", href: "/process" },
   { label: "Markets", href: "/markets" },
   { label: "Evidence", href: "/evidence" },
   { label: "Team", href: "/team" },

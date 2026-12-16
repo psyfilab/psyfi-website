@@ -23,7 +23,6 @@ const COLUMNS = [
   {
     title: "Lab",
     links: [
-      { label: "Method", href: "/method" },
       { label: "Process", href: "/process" },
       { label: "Evidence", href: "/evidence" },
       { label: "Partners", href: "/partners" },

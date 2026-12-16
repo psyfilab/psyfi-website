@@ -15,11 +15,6 @@ export const ROUTES = {
         title: "Evidence",
         description: "The numbers behind PsyFi's behavioural intelligence work.",
     },
-    "/method": {
-        id: "method",
-        title: "Method",
-        description: "How PsyFi measures, models and moves human behaviour with precision.",
-    },
     "/product": {
         id: "product",
         title: "Product",
@@ -65,7 +60,6 @@ export type RoutePath = keyof typeof ROUTES;
 export const SCROLL_SECTIONS: RoutePath[] = [
     "/",
     "/evidence",
-    "/method",
     "/product",
     "/process",
     "/partners",
