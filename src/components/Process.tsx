@@ -1,237 +1,760 @@
 "use client";
 
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
-    useCallback,
-    useEffect,
-    useRef,
-    useState,
-    type CSSProperties,
-    type ReactNode,
-} from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+    AnimatePresence,
+    motion,
+    useInView,
+    useReducedMotion,
+} from "motion/react";
 import { Container } from "./Container";
+import { useDiagnostic } from "./DiagnosticModal";
 import { Eyebrow } from "./Eyebrow";
 import { Reveal } from "./Reveal";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const spin = { repeat: Infinity, ease: "linear" } as const;
 
 /* ------------------------------------------------------------------ */
 /*  Animated titles                                                    */
 /* ------------------------------------------------------------------ */
 
-const SCRAMBLE_CHARS = "#%&*+=01<>/\\";
-
-/** "D3C0D3" scrambles and resolves into "DECODE" (on scroll-in, and again on hover). */
-function DecodeTitle({ trigger }: { trigger: number }) {
-    const reduce = useReducedMotion();
-    const ref = useRef<HTMLSpanElement>(null);
-    const inView = useInView(ref, { once: true, margin: "-60px" });
-    const [text, setText] = useState("D3C0D3");
-    const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-    const target = "DECODE";
-
-    const run = useCallback(() => {
-        if (timer.current) clearInterval(timer.current);
-        let frame = 0;
-        const total = 16;
-        timer.current = setInterval(() => {
-            frame += 1;
-            const solved = Math.floor((frame / total) * target.length);
-            setText(
-                target
-                    .split("")
-                    .map((ch, i) =>
-                        i < solved ? ch : SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)],
-                    )
-                    .join(""),
-            );
-            if (frame >= total) {
-                if (timer.current) clearInterval(timer.current);
-                setText(target);
-            }
-        }, 55);
-    }, []);
-
-    useEffect(() => {
-        if (reduce) return;
-        if (inView) run();
-    }, [inView, reduce, run]);
-
-    useEffect(() => {
-        if (reduce || trigger === 0) return;
-        run();
-    }, [trigger, reduce, run]);
-
-    useEffect(
-        () => () => {
-            if (timer.current) clearInterval(timer.current);
-        },
-        [],
-    );
-
+/** CONNECT: the letters start spread apart and snap together (replays on hover). */
+function ConnectTitle({ trigger }: { trigger: number }) {
+    const word = "CONNECT";
     return (
-        <span ref={ref} aria-label="Decode" className="inline-block">
-            <span aria-hidden>{reduce ? target : text}</span>
-        </span>
-    );
-}
-
-/** Each letter of DESIGN fades to coral and back, one after another. */
-function DesignTitle() {
-    return (
-        <span aria-label="Design">
-            {"DESIGN".split("").map((ch, i) => (
-                <span
+        <motion.span
+            aria-label="Connect"
+            key={trigger}
+            className="inline-block"
+            initial="apart"
+            whileInView="together"
+            viewport={{ once: true, margin: "-60px" }}
+        >
+            {word.split("").map((ch, i) => (
+                <motion.span
                     key={i}
                     aria-hidden
-                    className="wave-letter"
-                    style={{ "--i": i } as CSSProperties}
+                    className="inline-block"
+                    variants={{
+                        apart: { x: (i - 3) * 22, opacity: 0, color: "#ee7867" },
+                        together: {
+                            x: 0,
+                            opacity: 1,
+                            color: "#ffffff",
+                            transition: {
+                                duration: 0.9,
+                                ease,
+                                delay: 0.1 + Math.abs(i - 3) * 0.05,
+                            },
+                        },
+                    }}
                 >
                     {ch}
-                </span>
+                </motion.span>
+            ))}
+        </motion.span>
+    );
+}
+
+/** MEASURE: a scanning line sweeps across and lights each letter as it passes. */
+function MeasureTitle() {
+    const reduce = useReducedMotion();
+    const word = "MEASURE";
+    const D = 3.6;
+    return (
+        <span aria-label="Measure" className="relative inline-block">
+            {word.split("").map((ch, i) => {
+                const f = 0.02 + i * 0.075;
+                return (
+                    <motion.span
+                        key={i}
+                        aria-hidden
+                        className="inline-block"
+                        animate={
+                            reduce
+                                ? undefined
+                                : {
+                                    color: [
+                                        "#ffffff",
+                                        "#ffffff",
+                                        "#ee7867",
+                                        "#ffffff",
+                                        "#ffffff",
+                                    ],
+                                }
+                        }
+                        transition={{
+                            duration: D,
+                            repeat: Infinity,
+                            ease: "linear",
+                            times: [0, f, f + 0.05, f + 0.2, 1],
+                        }}
+                    >
+                        {ch}
+                    </motion.span>
+                );
+            })}
+            {!reduce && (
+                <motion.span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-y-[-4px] w-[2px] rounded-full bg-coral shadow-[0_0_12px_2px_rgba(238,120,103,0.8)]"
+                    initial={{ left: "0%", opacity: 0 }}
+                    animate={{
+                        left: ["0%", "0%", "100%", "100%"],
+                        opacity: [0, 1, 1, 0],
+                    }}
+                    transition={{
+                        duration: D,
+                        repeat: Infinity,
+                        ease: "linear",
+                        times: [0, 0.02, 0.58, 0.62],
+                    }}
+                />
+            )}
+        </span>
+    );
+}
+
+/** TEST: flips between version A and version B, like a live experiment. */
+function TestTitle() {
+    const reduce = useReducedMotion();
+    const ref = useRef<HTMLSpanElement>(null);
+    const inView = useInView(ref, { margin: "-60px" });
+    const [b, setB] = useState(false);
+
+    useEffect(() => {
+        if (reduce || !inView) return;
+        const id = setInterval(() => setB((v) => !v), 1900);
+        return () => clearInterval(id);
+    }, [reduce, inView]);
+
+    return (
+        <span ref={ref} aria-label="Test" className="inline-flex items-start gap-2">
+            <span aria-hidden className="relative inline-block min-w-[2.4ch]">
+                <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                        key={b ? "b" : "a"}
+                        className={`inline-block ${b ? "italic text-coral" : "text-white"}`}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        transition={{ duration: 0.28, ease }}
+                    >
+                        TEST
+                    </motion.span>
+                </AnimatePresence>
+            </span>
+            <span
+                aria-hidden
+                className="mt-1 inline-flex size-5 items-center justify-center rounded-md border border-white/30 font-mono text-[11px] font-bold leading-none text-white/80"
+            >
+                {b ? "B" : "A"}
+            </span>
+        </span>
+    );
+}
+
+/** LEARN: the letters hop in a climbing staircase, each a little higher than the last. */
+function LearnTitle() {
+    const reduce = useReducedMotion();
+    const word = "LEARN";
+    return (
+        <span aria-label="Learn" className="inline-block">
+            {word.split("").map((ch, i) => (
+                <motion.span
+                    key={i}
+                    aria-hidden
+                    className="inline-block"
+                    animate={
+                        reduce
+                            ? undefined
+                            : {
+                                y: [0, 0, -(4 + i * 3), 0, 0],
+                                color: [
+                                    "#ffffff",
+                                    "#ffffff",
+                                    "#ee7867",
+                                    "#ffffff",
+                                    "#ffffff",
+                                ],
+                            }
+                    }
+                    transition={{
+                        duration: 3.4,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        times: [0, 0.04 + i * 0.1, 0.12 + i * 0.1, 0.22 + i * 0.1, 1],
+                    }}
+                >
+                    {ch}
+                </motion.span>
             ))}
         </span>
     );
 }
 
-function IterateTitle() {
-    return <span className="shimmer-text italic">ITERATE</span>;
-}
-
 /* ------------------------------------------------------------------ */
-/*  Moving shapes                                                      */
+/*  Moving shapes (all drawn in a 200 x 200 box)                       */
 /* ------------------------------------------------------------------ */
 
-/** Square: nested frames turning in opposite directions, a scanning line, an orbiting dot. */
-function DecodeShape() {
-    return (
-        <div className="relative size-full">
-            <motion.div
-                className="absolute inset-[6%] rounded-[28px] border border-white/25"
-                animate={{ rotate: 360 }}
-                transition={{ ...spin, duration: 26 }}
-            />
-            <motion.div
-                className="absolute inset-[18%] rounded-[24px] border border-coral/60"
-                animate={{ rotate: -360 }}
-                transition={{ ...spin, duration: 18 }}
-            />
-            <motion.div
-                className="absolute inset-[33%] rounded-[20px] bg-gradient-to-br from-coral to-[#b8456a] shadow-[0_0_50px_-6px_rgba(238,120,103,0.75)]"
-                animate={{ scale: [1, 1.1, 1], rotate: [0, 10, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <div className="absolute inset-[12%] overflow-hidden rounded-[22px]">
-                <motion.div
-                    className="absolute inset-0 bg-gradient-to-b from-transparent to-white/15"
-                    animate={{ y: ["-100%", "0%"] }}
-                    transition={{ duration: 3.2, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
-                >
-                    <span className="absolute inset-x-0 bottom-0 h-px bg-white shadow-[0_0_14px_2px_rgba(255,255,255,0.75)]" />
-                </motion.div>
-            </div>
-            <motion.div
-                className="absolute inset-0"
-                animate={{ rotate: 360 }}
-                transition={{ ...spin, duration: 9 }}
-            >
-                <span className="absolute left-1/2 top-[1%] size-2.5 -translate-x-1/2 rounded-full bg-white shadow-[0_0_14px_3px_rgba(255,255,255,0.6)]" />
-            </motion.div>
-        </div>
-    );
-}
+const svgCls = "block size-full overflow-visible";
 
-/** Circle: a body that morphs, ripples, and a small moon in orbit. */
-function DesignShape() {
+/** CONNECT: four sources send signals into one hub. */
+function ConnectShape() {
+    const reduce = useReducedMotion();
+    const nodes = [
+        { x: 30, y: 52 },
+        { x: 170, y: 46 },
+        { x: 38, y: 158 },
+        { x: 164, y: 154 },
+    ];
     return (
-        <div className="relative size-full">
-            {[0, 1].map((i) => (
-                <motion.span
-                    key={i}
-                    className="absolute inset-[16%] rounded-full border border-white/30"
-                    initial={{ scale: 1, opacity: 0.55 }}
-                    animate={{ scale: [1, 1.5], opacity: [0.55, 0] }}
-                    transition={{ duration: 3.6, repeat: Infinity, ease: "easeOut", delay: i * 1.8 }}
+        <svg viewBox="0 0 200 200" className={svgCls} aria-hidden>
+            <defs>
+                <linearGradient id="proc-hub" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stopColor="#ee7867" />
+                    <stop offset="1" stopColor="#b8456a" />
+                </linearGradient>
+            </defs>
+
+            {/* slow outer ring */}
+            <g>
+                <circle
+                    cx="100"
+                    cy="100"
+                    r="86"
+                    fill="none"
+                    stroke="#fff"
+                    strokeOpacity="0.16"
+                    strokeDasharray="2 7"
                 />
-            ))}
-            <motion.div
-                className="absolute inset-[24%] bg-gradient-to-br from-white to-[#d6c2ec] shadow-[0_0_60px_-8px_rgba(255,255,255,0.5)]"
-                animate={{
-                    borderRadius: ["50%", "38% 62% 55% 45% / 52% 40% 60% 48%", "50%"],
-                    rotate: 360,
-                }}
-                transition={{
-                    borderRadius: { duration: 6, repeat: Infinity, ease: "easeInOut" },
-                    rotate: { ...spin, duration: 18 },
-                }}
-            >
-                <motion.span
-                    className="absolute inset-[30%] rounded-full bg-gradient-to-br from-coral to-[#b8456a]"
-                    animate={{ scale: [1, 1.25, 1] }}
-                    transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                />
-            </motion.div>
-            <motion.div
-                className="absolute inset-[4%]"
-                animate={{ rotate: -360 }}
-                transition={{ ...spin, duration: 8 }}
-            >
-                <span className="absolute left-1/2 top-0 size-4 -translate-x-1/2 rounded-full bg-coral shadow-[0_0_16px_3px_rgba(238,120,103,0.7)]" />
-            </motion.div>
-        </div>
-    );
-}
-
-const TRI = "50,12 90,81.3 10,81.3"; // equilateral, so every 120° turn looks like a fresh start
-
-/** Triangle: clicks round in three steps while echoes drift outward, like successive iterations. */
-function IterateShape() {
-    return (
-        <div className="relative size-full">
-            {[0, 1, 2].map((i) => (
-                <motion.svg
-                    key={i}
-                    viewBox="0 0 100 100"
-                    className="absolute left-[10%] top-[10%] h-[80%] w-[80%] overflow-visible"
-                    style={{ transformOrigin: "50% 58.2%" }}
-                    initial={{ scale: 0.6, opacity: 0.5 }}
-                    animate={{ scale: [0.6, 1.55], opacity: [0.5, 0] }}
-                    transition={{ duration: 4.5, repeat: Infinity, ease: "easeOut", delay: i * 1.5 }}
-                >
-                    <polygon
-                        points={TRI}
-                        fill="none"
-                        stroke="white"
-                        strokeOpacity="0.55"
-                        strokeWidth="1.2"
-                        strokeLinejoin="round"
-                        vectorEffect="non-scaling-stroke"
+                {!reduce && (
+                    <animateTransform
+                        attributeName="transform"
+                        type="rotate"
+                        from="0 100 100"
+                        to="360 100 100"
+                        dur="40s"
+                        repeatCount="indefinite"
                     />
-                </motion.svg>
+                )}
+            </g>
+
+            {nodes.map((n, i) => (
+                <g key={i}>
+                    <line
+                        x1={n.x}
+                        y1={n.y}
+                        x2="100"
+                        y2="100"
+                        stroke="#fff"
+                        strokeOpacity="0.28"
+                        strokeWidth="1.5"
+                    />
+                    {/* signal travelling into the hub */}
+                    {!reduce && (
+                        <circle r="3.6" fill="#fff">
+                            <animateMotion
+                                dur="2.6s"
+                                begin={`${i * 0.65}s`}
+                                repeatCount="indefinite"
+                                path={`M${n.x} ${n.y} L100 100`}
+                                keyPoints="0;1"
+                                keyTimes="0;1"
+                                calcMode="linear"
+                            />
+                            <animate
+                                attributeName="opacity"
+                                values="0;1;1;0"
+                                keyTimes="0;0.15;0.8;1"
+                                dur="2.6s"
+                                begin={`${i * 0.65}s`}
+                                repeatCount="indefinite"
+                            />
+                        </circle>
+                    )}
+                    <circle
+                        cx={n.x}
+                        cy={n.y}
+                        r="9"
+                        fill="#2a1540"
+                        stroke="#fff"
+                        strokeOpacity="0.7"
+                        strokeWidth="1.5"
+                    />
+                    <circle cx={n.x} cy={n.y} r="3.2" fill="#fff" />
+                </g>
             ))}
-            <motion.svg
-                viewBox="0 0 100 100"
-                className="absolute left-[16%] top-[16%] h-[68%] w-[68%] drop-shadow-[0_0_28px_rgba(238,120,103,0.55)]"
-                style={{ transformOrigin: "50% 58.2%" }}
-                animate={{ rotate: [0, 120, 240, 360] }}
-                transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", times: [0, 1 / 3, 2 / 3, 1] }}
+
+            {/* hub */}
+            {!reduce && (
+                <circle
+                    cx="100"
+                    cy="100"
+                    r="20"
+                    fill="none"
+                    stroke="#ee7867"
+                    strokeWidth="1.5"
+                >
+                    <animate
+                        attributeName="r"
+                        values="20;42"
+                        dur="2.6s"
+                        repeatCount="indefinite"
+                    />
+                    <animate
+                        attributeName="opacity"
+                        values="0.7;0"
+                        dur="2.6s"
+                        repeatCount="indefinite"
+                    />
+                </circle>
+            )}
+            <circle cx="100" cy="100" r="20" fill="url(#proc-hub)" />
+            <circle cx="100" cy="100" r="7" fill="#fff" fillOpacity="0.92" />
+        </svg>
+    );
+}
+
+/** MEASURE: a gauge needle swings while a row of bars shows one group staying low. */
+function MeasureShape() {
+    const reduce = useReducedMotion();
+    const D = "4.2s";
+    const spline = "0.45 0 0.25 1;0.45 0 0.25 1";
+    const bars = [
+        { x: 34, h: [34, 52, 34], coral: false },
+        { x: 54, h: [48, 30, 48], coral: false },
+        { x: 74, h: [26, 58, 26], coral: false },
+        { x: 94, h: [14, 16, 14], coral: true },
+        { x: 114, h: [52, 38, 52], coral: false },
+        { x: 134, h: [40, 60, 40], coral: false },
+        { x: 154, h: [30, 44, 30], coral: false },
+    ];
+    const base = 190;
+    return (
+        <svg viewBox="0 0 200 200" className={svgCls} aria-hidden>
+            {/* gauge */}
+            <path
+                d="M34 98 A66 66 0 0 1 166 98"
+                fill="none"
+                stroke="#fff"
+                strokeOpacity="0.16"
+                strokeWidth="9"
+                strokeLinecap="round"
+            />
+            <path
+                d="M34 98 A66 66 0 0 1 166 98"
+                fill="none"
+                stroke="#ee7867"
+                strokeWidth="9"
+                strokeLinecap="round"
+                pathLength={1}
+                strokeDasharray="1"
+                strokeDashoffset={reduce ? 0.3 : 0.94}
             >
-                <defs>
-                    <linearGradient id="process-tri" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0" stopColor="#ee7867" />
-                        <stop offset="1" stopColor="#b8456a" />
-                    </linearGradient>
-                </defs>
-                <polygon
-                    points={TRI}
-                    fill="url(#process-tri)"
-                    stroke="rgba(255,255,255,0.4)"
-                    strokeWidth="1"
+                {!reduce && (
+                    <animate
+                        attributeName="stroke-dashoffset"
+                        values="0.94;0.2;0.94"
+                        keyTimes="0;0.5;1"
+                        calcMode="spline"
+                        keySplines={spline}
+                        dur={D}
+                        repeatCount="indefinite"
+                    />
+                )}
+            </path>
+            {/* ticks */}
+            <g stroke="#fff" strokeOpacity="0.4" strokeWidth="1.5">
+                {[-72, -36, 0, 36, 72].map((a) => (
+                    <line
+                        key={a}
+                        x1="100"
+                        y1="22"
+                        x2="100"
+                        y2="29"
+                        transform={`rotate(${a} 100 98)`}
+                    />
+                ))}
+            </g>
+            {/* needle */}
+            <g transform={reduce ? "rotate(40 100 98)" : undefined}>
+                <line
+                    x1="100"
+                    y1="98"
+                    x2="100"
+                    y2="48"
+                    stroke="#fff"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                />
+                {!reduce && (
+                    <animateTransform
+                        attributeName="transform"
+                        type="rotate"
+                        values="-80 100 98;50 100 98;-80 100 98"
+                        keyTimes="0;0.5;1"
+                        calcMode="spline"
+                        keySplines={spline}
+                        dur={D}
+                        repeatCount="indefinite"
+                    />
+                )}
+            </g>
+            <circle cx="100" cy="98" r="6.5" fill="#fff" />
+            <circle cx="100" cy="98" r="2.6" fill="#b8456a" />
+
+            {/* group bars */}
+            <line
+                x1="26"
+                y1={base}
+                x2="174"
+                y2={base}
+                stroke="#fff"
+                strokeOpacity="0.25"
+            />
+            {bars.map((b) => (
+                <rect
+                    key={b.x}
+                    x={b.x}
+                    width="12"
+                    rx="3"
+                    fill={b.coral ? "#ee7867" : "#fff"}
+                    fillOpacity={b.coral ? 1 : 0.78}
+                    y={base - b.h[0]}
+                    height={b.h[0]}
+                >
+                    {!reduce && (
+                        <>
+                            <animate
+                                attributeName="height"
+                                values={b.h.join(";")}
+                                keyTimes="0;0.5;1"
+                                calcMode="spline"
+                                keySplines={spline}
+                                dur={D}
+                                repeatCount="indefinite"
+                            />
+                            <animate
+                                attributeName="y"
+                                values={b.h.map((h) => base - h).join(";")}
+                                keyTimes="0;0.5;1"
+                                calcMode="spline"
+                                keySplines={spline}
+                                dur={D}
+                                repeatCount="indefinite"
+                            />
+                        </>
+                    )}
+                </rect>
+            ))}
+        </svg>
+    );
+}
+
+/** TEST: two versions of a screen; users split between them and version B wins. */
+function TestShape() {
+    const reduce = useReducedMotion();
+    const D = "5s";
+    const cycle = (vals: string, times = "0;0.3;0.45;0.88;1") => ({
+        values: vals,
+        keyTimes: times,
+        dur: D,
+        repeatCount: "indefinite" as const,
+    });
+    return (
+        <svg viewBox="0 0 200 200" className={svgCls} aria-hidden>
+            <defs>
+                <linearGradient id="proc-win" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stopColor="#ee7867" />
+                    <stop offset="1" stopColor="#b8456a" />
+                </linearGradient>
+            </defs>
+
+            {/* users splitting into two groups */}
+            {!reduce &&
+                [0, 1, 2, 3].map((i) => {
+                    const toB = i % 2 === 1;
+                    const tx = toB ? 144 : 56;
+                    return (
+                        <circle key={i} r="3" fill="#fff">
+                            <animateMotion
+                                dur="1.6s"
+                                begin={`${i * 0.4}s`}
+                                repeatCount="indefinite"
+                                path={`M100 8 C100 26, ${tx} 18, ${tx} 46`}
+                            />
+                            <animate
+                                attributeName="opacity"
+                                values="0;1;1;0"
+                                keyTimes="0;0.15;0.8;1"
+                                dur="1.6s"
+                                begin={`${i * 0.4}s`}
+                                repeatCount="indefinite"
+                            />
+                        </circle>
+                    );
+                })}
+
+            {[
+                { x: 18, label: "A" },
+                { x: 108, label: "B" },
+            ].map((p) => {
+                const isB = p.label === "B";
+                return (
+                    <g key={p.label}>
+                        <rect
+                            x={p.x}
+                            y="48"
+                            width="74"
+                            height="112"
+                            rx="12"
+                            fill="#fff"
+                            fillOpacity="0.07"
+                            stroke="#fff"
+                            strokeOpacity="0.38"
+                            strokeWidth="1.5"
+                        />
+                        <text
+                            x={p.x + 10}
+                            y="66"
+                            fill="#fff"
+                            fillOpacity="0.8"
+                            fontSize="11"
+                            fontWeight="700"
+                            fontFamily="ui-monospace, monospace"
+                        >
+                            {p.label}
+                        </text>
+                        {[78, 90].map((y, k) => (
+                            <rect
+                                key={y}
+                                x={p.x + 10}
+                                y={y}
+                                width={k === 0 ? 54 : 38}
+                                height="5"
+                                rx="2.5"
+                                fill="#fff"
+                                fillOpacity="0.3"
+                            />
+                        ))}
+                        {/* call-to-action; version B's grows */}
+                        <rect
+                            x={p.x + 10}
+                            y="126"
+                            width={isB ? 54 : 30}
+                            height="20"
+                            rx="6"
+                            fill={isB ? "#ee7867" : "#fff"}
+                            fillOpacity={isB ? 1 : 0.5}
+                        >
+                            {isB && !reduce && (
+                                <animate
+                                    attributeName="width"
+                                    {...cycle("30;30;54;54;30", "0;0.2;0.45;0.88;1")}
+                                />
+                            )}
+                        </rect>
+                    </g>
+                );
+            })}
+
+            {/* winner highlight on B */}
+            <rect
+                x="108"
+                y="48"
+                width="74"
+                height="112"
+                rx="12"
+                fill="none"
+                stroke="#ee7867"
+                strokeWidth="2.5"
+                opacity={reduce ? 1 : 0}
+            >
+                {!reduce && <animate attributeName="opacity" {...cycle("0;0;1;1;0")} />}
+            </rect>
+            <g opacity={reduce ? 1 : 0}>
+                <circle cx="178" cy="48" r="11" fill="url(#proc-win)" />
+                <path
+                    d="M172.5 48.5 L176.5 52.5 L183.5 44"
+                    fill="none"
+                    stroke="#fff"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
                     strokeLinejoin="round"
                 />
-            </motion.svg>
-        </div>
+                {!reduce && (
+                    <animate
+                        attributeName="opacity"
+                        {...cycle("0;0;1;1;0", "0;0.4;0.5;0.88;1")}
+                    />
+                )}
+            </g>
+
+            {/* split bar */}
+            <rect
+                x="18"
+                y="176"
+                width="164"
+                height="6"
+                rx="3"
+                fill="#fff"
+                fillOpacity="0.14"
+            />
+            <rect
+                x="18"
+                y="176"
+                height="6"
+                rx="3"
+                fill="#ee7867"
+                width={reduce ? 110 : 82}
+            >
+                {!reduce && (
+                    <animate
+                        attributeName="width"
+                        {...cycle("82;82;118;118;82", "0;0.2;0.45;0.88;1")}
+                    />
+                )}
+            </rect>
+        </svg>
+    );
+}
+
+/** LEARN: every run adds a step; the curve climbs and each checkpoint lights up. */
+function LearnShape() {
+    const reduce = useReducedMotion();
+    const D = "5.2s";
+    const pts: [number, number][] = [
+        [46, 150],
+        [86, 125],
+        [126, 92],
+        [166, 55],
+    ];
+    const line = "M16 172 L46 150 L86 125 L126 92 L166 55 L186 36";
+    const lit = [0.12, 0.27, 0.44, 0.61]; // when the line reaches each checkpoint
+    return (
+        <svg viewBox="0 0 200 200" className={svgCls} aria-hidden>
+            {/* steps */}
+            {pts.map(([x, y], i) => (
+                <rect
+                    key={i}
+                    x={x - 16}
+                    y={y + 8}
+                    width="32"
+                    height={186 - (y + 8)}
+                    rx="6"
+                    fill="#fff"
+                    fillOpacity={reduce ? 0.2 : 0.06}
+                >
+                    {!reduce && (
+                        <animate
+                            attributeName="fill-opacity"
+                            values="0.06;0.06;0.24;0.24;0.06"
+                            keyTimes={`0;${lit[i] - 0.04};${lit[i]};0.88;1`}
+                            dur={D}
+                            repeatCount="indefinite"
+                        />
+                    )}
+                </rect>
+            ))}
+            <line
+                x1="10"
+                y1="186"
+                x2="190"
+                y2="186"
+                stroke="#fff"
+                strokeOpacity="0.25"
+            />
+
+            <g>
+                <path
+                    d={line}
+                    fill="none"
+                    stroke="#ee7867"
+                    strokeWidth="3.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    pathLength={1}
+                    strokeDasharray="1"
+                    strokeDashoffset={reduce ? 0 : 1}
+                >
+                    {!reduce && (
+                        <animate
+                            attributeName="stroke-dashoffset"
+                            values="1;0;0"
+                            keyTimes="0;0.7;1"
+                            dur={D}
+                            repeatCount="indefinite"
+                        />
+                    )}
+                </path>
+
+                {pts.map(([x, y], i) => (
+                    <circle
+                        key={i}
+                        cx={x}
+                        cy={y}
+                        r="6"
+                        fill="#2a1540"
+                        stroke="#fff"
+                        strokeWidth="2"
+                        opacity={reduce ? 1 : 0.35}
+                    >
+                        {!reduce && (
+                            <>
+                                <animate
+                                    attributeName="opacity"
+                                    values="0.35;0.35;1;1;0.35"
+                                    keyTimes={`0;${lit[i] - 0.03};${lit[i]};0.88;1`}
+                                    dur={D}
+                                    repeatCount="indefinite"
+                                />
+                                <animate
+                                    attributeName="r"
+                                    values="6;6;10;6;6"
+                                    keyTimes={`0;${lit[i] - 0.03};${lit[i]};${lit[i] + 0.08};1`}
+                                    dur={D}
+                                    repeatCount="indefinite"
+                                />
+                            </>
+                        )}
+                    </circle>
+                ))}
+
+                {/* the leading spark */}
+                {!reduce ? (
+                    <circle r="6" fill="#fff">
+                        <animateMotion
+                            dur={D}
+                            repeatCount="indefinite"
+                            path={line}
+                            keyPoints="0;1;1"
+                            keyTimes="0;0.7;1"
+                            calcMode="linear"
+                        />
+                        <animate
+                            attributeName="opacity"
+                            values="1;1;0;0"
+                            keyTimes="0;0.7;0.76;1"
+                            dur={D}
+                            repeatCount="indefinite"
+                        />
+                    </circle>
+                ) : (
+                    <circle cx="186" cy="36" r="6" fill="#fff" />
+                )}
+
+                {!reduce && (
+                    <animate
+                        attributeName="opacity"
+                        values="1;1;0;0"
+                        keyTimes="0;0.86;0.98;1"
+                        dur={D}
+                        repeatCount="indefinite"
+                    />
+                )}
+            </g>
+        </svg>
     );
 }
 
@@ -246,63 +769,84 @@ type Step = {
     title: (hoverTick: number) => ReactNode;
     shape: ReactNode;
     body: ReactNode;
-    /** staircase offset on large screens */
+    /** staircase offset on wide screens */
     offset: string;
+    /** optional small link under the text that opens the "Book a diagnostic" form */
+    cta?: string;
 };
 
 const STEPS: Step[] = [
     {
         n: "01",
-        title: (tick) => <DecodeTitle trigger={tick} />,
-        shape: <DecodeShape />,
+        title: (tick) => <ConnectTitle trigger={tick} />,
+        shape: <ConnectShape />,
         body: (
             <>
-                Pinpoint what&apos;s driving drop-off, hesitation, or churn. We combine behavioural data
-                with psychographic segmentation to{" "}
-                <span className={hi}>reveal friction that&apos;s hurting CAC, retention, and conversion.</span>
+                Start from what you already run:{" "}
+                <span className={hi}>
+                    your journey events, transactions and consent attempts.
+                </span>{" "}
+                Text today, with voice in development.
             </>
         ),
-        offset: "lg:mt-0",
+        offset: "xl:mt-0",
     },
     {
         n: "02",
-        title: () => <DesignTitle />,
-        shape: <DesignShape />,
+        title: () => <MeasureTitle />,
+        shape: <MeasureShape />,
         body: (
             <>
-                Turn insight into ROI. We craft product nudges, UX fixes, and messaging shifts that
-                directly target bottlenecks.{" "}
-                <span className={hi}>Reducing time-to-adoption and boosting LTV.</span>
+                See where each group of users stalls, and why.{" "}
+                <span className={hi}>
+                    Not one average funnel, but how each group actually decides.
+                </span>
             </>
         ),
-        offset: "lg:mt-12",
+        offset: "xl:mt-8",
     },
     {
         n: "03",
-        title: () => <IterateTitle />,
-        shape: <IterateShape />,
+        title: () => <TestTitle />,
+        shape: <TestShape />,
         body: (
             <>
-                Test fast, learn faster. We run lean experiments to measure behavioural lift,{" "}
-                <span className={hi}>optimize your funnel, and scale what works</span> before you burn
-                through budget.
+                Design a change for each group and run it against your current journey,{" "}
+                <span className={hi}>
+                    so you see what moves them before you scale it.
+                </span>
             </>
         ),
-        offset: "lg:mt-24",
+        offset: "xl:mt-16",
+    },
+    {
+        n: "04",
+        title: () => <LearnTitle />,
+        shape: <LearnShape />,
+        body: (
+            <>
+                <span className={hi}>Every deployment sharpens the platform.</span>{" "}
+                Partner data stays the partner&apos;s; what the platform keeps is
+                aggregate and non-identifying.
+            </>
+        ),
+        offset: "xl:mt-24",
+        cta: "Counsel to check",
     },
 ];
 
 function StepCard({ step, index }: { step: Step; index: number }) {
     const [hoverTick, setHoverTick] = useState(0);
+    const { open } = useDiagnostic();
 
     return (
         <motion.article
             initial={{ opacity: 0, y: 44 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.75, ease, delay: index * 0.12 }}
+            transition={{ duration: 0.75, ease, delay: (index % 2) * 0.12 }}
             onMouseEnter={() => setHoverTick((t) => t + 1)}
-            className={`group relative flex flex-col overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-b from-plum to-deep p-7 shadow-[0_30px_60px_-32px_rgba(26,10,37,0.8)] transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1.5 hover:border-coral/40 hover:shadow-[0_40px_70px_-30px_rgba(238,120,103,0.35)] md:p-8 ${step.offset}`}
+            className={`group relative flex flex-col overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-b from-plum to-deep p-6 shadow-[0_30px_60px_-32px_rgba(26,10,37,0.8)] transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1.5 hover:border-coral/40 hover:shadow-[0_40px_70px_-30px_rgba(238,120,103,0.35)] md:p-7 ${step.offset}`}
         >
             {/* corner glow */}
             <span
@@ -314,16 +858,97 @@ function StepCard({ step, index }: { step: Step; index: number }) {
                 STEP <span className="text-coral">{step.n}</span>
             </p>
 
-            <h3 className="relative mt-4 text-[clamp(2.25rem,4vw,3.25rem)] font-bold uppercase leading-none tracking-[-0.02em] text-white [font-family:var(--font-heading)]">
+            <h3 className="relative mt-4 text-[clamp(2rem,3vw,2.5rem)] font-bold uppercase leading-none tracking-[-0.02em] text-white [font-family:var(--font-heading)] xl:text-[clamp(1.75rem,2.5vw,2.25rem)]">
                 {step.title(hoverTick)}
             </h3>
 
-            <div className="relative mx-auto my-8 aspect-square w-full max-w-[250px] md:my-10">
+            <div className="relative mx-auto my-7 aspect-square w-full max-w-[200px] md:max-w-[210px]">
                 {step.shape}
             </div>
 
-            <p className="relative text-[16px] leading-[1.65] text-white/80">{step.body}</p>
+            <p className="relative text-[15.5px] leading-[1.65] text-white/80">
+                {step.body}
+            </p>
+
+            {step.cta && (
+                <button
+                    type="button"
+                    onClick={open}
+                    className="relative mt-5 inline-flex w-fit items-center gap-2 rounded-full border border-coral/50 bg-coral/10 px-4 py-2 font-mono text-[11.5px] font-bold uppercase tracking-[0.12em] text-coral transition-colors hover:border-coral hover:bg-coral hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
+                >
+                    {step.cta}
+                    <span aria-hidden>&rarr;</span>
+                </button>
+            )}
         </motion.article>
+    );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Progress rail (wide screens): plays 01 > 02 > 03 > 04 once when it    */
+/*  scrolls into view, then stays lit                                   */
+/* ------------------------------------------------------------------ */
+
+const RAIL_AT = [0.125, 0.375, 0.625, 0.875];
+
+function Rail() {
+    const reduce = useReducedMotion();
+    const ref = useRef<HTMLDivElement>(null);
+    const inView = useInView(ref, { once: true, margin: "-80px" });
+    // -1 = nothing lit yet, 0..3 = lit up to that step
+    const [step, setStep] = useState(reduce ? 3 : -1);
+
+    // plays once when it scrolls into view, then stays lit
+    useEffect(() => {
+        if (reduce || !inView) return;
+        const id = setInterval(() => {
+            setStep((s) => {
+                if (s >= 3) {
+                    clearInterval(id);
+                    return s;
+                }
+                return s + 1;
+            });
+        }, 1700);
+        return () => clearInterval(id);
+    }, [reduce, inView]);
+
+    const fill = step < 0 ? 0 : RAIL_AT[step];
+
+    return (
+        <div ref={ref} aria-hidden className="relative mt-16 hidden h-9 xl:block">
+            <div className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-[#e8e0f0]" />
+            <motion.div
+                initial={false}
+                animate={{ scaleX: fill }}
+                transition={{ duration: step < 0 ? 0.5 : 1.3, ease }}
+                className="absolute inset-x-0 top-1/2 h-[3px] origin-left -translate-y-1/2 rounded-full bg-gradient-to-r from-plum to-coral"
+            />
+            {STEPS.map((s, i) => {
+                const on = step >= i;
+                return (
+                    <motion.span
+                        key={s.n}
+                        initial={false}
+                        animate={{
+                            backgroundColor: on ? "#ee7867" : "#ffffff",
+                            borderColor: on ? "#ee7867" : "#d9cde6",
+                            color: on ? "#ffffff" : "#7a5c8f",
+                            scale: step === i ? [1, 1.28, 1] : 1,
+                        }}
+                        transition={{
+                            duration: 0.5,
+                            ease,
+                            delay: on && step === i ? 0.9 : 0,
+                        }}
+                        style={{ left: `${RAIL_AT[i] * 100}%` }}
+                        className="absolute top-1/2 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 font-mono text-[11px] font-bold"
+                    >
+                        {s.n}
+                    </motion.span>
+                );
+            })}
+        </div>
     );
 }
 
@@ -333,7 +958,11 @@ function StepCard({ step, index }: { step: Step; index: number }) {
 
 export function Process() {
     return (
-        <section id="process" aria-labelledby="process-heading" className="bg-white pb-24 pt-20 md:pt-28 lg:pb-40">
+        <section
+            id="process"
+            aria-labelledby="process-heading"
+            className="bg-white pb-24 pt-20 md:pt-28 lg:pb-40"
+        >
             <Container>
                 <Reveal y={16}>
                     <Eyebrow>Our process</Eyebrow>
@@ -341,21 +970,27 @@ export function Process() {
                 <Reveal delay={0.08}>
                     <h2
                         id="process-heading"
-                        className="mt-5 text-[clamp(1.75rem,6vw,2.5rem)] font-bold leading-[1.12] tracking-[-0.025em] text-ink [font-family:var(--font-heading)] lg:text-[clamp(1.75rem,3vw,2.6rem)]"
+                        className="mt-5 text-[clamp(1.75rem,6vw,2.5rem)] font-bold leading-[1.12] lg:text-[clamp(1.75rem,3vw,2.6rem)] tracking-[-0.025em] text-ink [font-family:var(--font-heading)]"
                     >
                         <span className="block lg:whitespace-nowrap">
-                            <span className="text-coral">Decode</span> what holds users back.
+                            <span className="text-coral">Connect</span> what you already run.
                         </span>
                         <span className="block lg:whitespace-nowrap">
-                            <span className="text-coral">Design</span> what moves them forward.
+                            <span className="text-coral">Measure</span> where each group
+                            stalls.
                         </span>
                         <span className="block lg:whitespace-nowrap">
-                            <span className="text-coral">Iterate</span> until engagement turns into lasting growth.
+                            <span className="text-coral">Test</span> what moves them forward.
+                        </span>
+                        <span className="block lg:whitespace-nowrap">
+                            <span className="text-coral">Learn</span> from every deployment.
                         </span>
                     </h2>
                 </Reveal>
 
-                <div className="mx-auto mt-14 grid max-w-[560px] grid-cols-1 items-start gap-6 md:mt-20 lg:max-w-none lg:grid-cols-3">
+                <Rail />
+
+                <div className="mx-auto mt-12 grid max-w-[560px] grid-cols-1 items-start gap-6 md:max-w-[760px] md:grid-cols-2 xl:mt-8 xl:max-w-none xl:grid-cols-4">
                     {STEPS.map((step, i) => (
                         <StepCard key={step.n} step={step} index={i} />
                     ))}

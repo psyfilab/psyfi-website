@@ -34,7 +34,7 @@ export const ROUTES = {
     "/process": {
         id: "process",
         title: "Process",
-        description: "Decode what holds users back. Design what moves them forward. Iterate.",
+        description: "Connect your journey data. Measure where each group stalls. Test what moves them. Learn from every deployment.",
     },
     "/partners": {
         id: "partners",
