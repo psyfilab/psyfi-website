@@ -7,7 +7,7 @@ const BASE = "h-14 sm:h-[72px] md:h-24";
 const PARTNERS = [
     { name: "Deepvue", src: "/deepvue.jpg", cls: BASE },
     // WTF's logo is a square tile with its own yellow background, so round the corners
-    { name: "WTF", src: "/wtf.jpeg", cls: "h-20 sm:h-28 md:h-36 rounded-3xl" },
+    // { name: "WTF", src: "/wtf.jpeg", cls: "h-20 sm:h-28 md:h-36 rounded-3xl" },
     // Adagio's file has a lot of empty space around the artwork, so it needs a taller box
     {
         name: "Adagio VR",
