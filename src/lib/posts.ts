@@ -26,7 +26,7 @@ export type Slide = (
     title: string[];
     years: string;
     /** Where the year note sits next to the title (default: bottom) */
-    yearsAt?: "top" | "bottom";
+    yearsAt?: "top" | "bottom" | "above";
     hook: string;
   }
   | {
@@ -93,8 +93,122 @@ const ikeaDir = "/blog/ikea";
 const nikeDir = "/blog/nike";
 const costcoDir = "/blog/costco";
 const ferrariDir = "/blog/ferrari";
+const clippyDir = "/blog/clippy";
 
 const RAW_POSTS: Post[] = [
+  {
+    slug: "clippy",
+    kind: "Deep dive",
+    number: "16",
+    title: "Microsoft Clippy",
+    seoTitle: "Microsoft Clippy: why help nobody asked for feels like a judgment",
+    headline:
+      "Clippy didn't fail because it gave bad advice. It failed because nobody asked for it.",
+    summary:
+      "The Office paperclip arrived in 1997 and was gone by 2007. Why help that shows up uninvited reads as a judgment, not a favour.",
+    readMinutes: 3,
+    tags: [
+      "BehaviouralScience",
+      "ConsumerPsychology",
+      "UXDesign",
+      "ProductDesign",
+      "ProductStrategy",
+    ],
+    linkedinUrl: "https://www.linkedin.com/company/psyfilab/posts/",
+    cover: `${clippyDir}/cl1.jpeg`,
+    images: Array.from({ length: 9 }, (_, i) => `${clippyDir}/cl${i + 1}.jpeg`),
+    heavy: true,
+    slides: [
+      {
+        kind: "cover",
+        number: "16",
+        title: ["Microsoft", "Clippy"],
+        years: "1997 - 2007",
+        yearsAt: "above",
+        hook: "What happens when help shows up uninvited?",
+      },
+      {
+        kind: "timeline",
+        label: "What actually happened",
+        rows: [
+          { big: "1997", text: "Clippy arrives in Office 97 as the default assistant.", tone: "ink" },
+          { big: "2001", text: "Office XP switches it off by default.", tone: "coral" },
+          { big: "2007", text: "Removed from Office for good.", tone: "torn" },
+        ],
+        note: "helpful on paper. hated on screen.",
+        lead: "Microsoft joked about it too.",
+        text: "It sold Office XP by mocking Clippy, and a Clippy mascot even begged for his job back at the launch event.",
+      },
+      {
+        kind: "reveal",
+        before: { note: "what it seemed to offer", text: "Want some *quick* {{help?}}" },
+        after: {
+          note: "what it was really asking",
+          text: "Can I *interrupt* you ((right now?))",
+          aside: "(that's a pop-up, not a helper)",
+        },
+        prompt: "Tap to see what it was really asking",
+      },
+      {
+        kind: "stack",
+        label: "You already knew these",
+        lines: ["{{Type it.}}", "Format it.", "{{Save it.}}", "~~Need help?~~"],
+        note: "...who asked?",
+        lead: "Familiar tasks run on autopilot.",
+        text: "Advice nobody asked for doesn't feel like help. It feels like being told you're doing it wrong.",
+      },
+      {
+        kind: "question",
+        n: 1,
+        q: "Did users ask for the help?",
+        headline: "Offered ≠ wanted.",
+        body: "Clippy popped up based on what you typed, not on whether you were stuck. Help that arrives uninvited reads as a judgment. That's **unsolicited advice**.",
+      },
+      {
+        kind: "question",
+        n: 2,
+        q: "Could people make it stop?",
+        headline: "Control beats convenience.",
+        body: "Its own designer later said people hated it and wanted to switch it off, but couldn't see how. Help you can't dismiss starts to feel like a trap. That's **perceived control**.",
+      },
+      {
+        kind: "question",
+        n: 3,
+        q: "Did it break your focus?",
+        headline: "Every interruption has a price.",
+        body: "A pop-up mid-sentence pulls attention off the task, then makes you rebuild your train of thought. That's the **cost of interruption**.",
+        note: "it looks like you're busy",
+      },
+      {
+        kind: "question",
+        n: 4,
+        q: "Why give a paperclip a face?",
+        headline: "A face sets expectations.",
+        body: "Give software eyes and people expect it to have manners. A cartoon that keeps butting in feels rude, not just unhelpful. That's **anthropomorphism**.",
+        note: "often: rude, not wrong",
+      },
+      {
+        kind: "takeaway",
+        dark: true,
+        lines: [
+          "Helpful isn't automatically [[welcome.]]",
+          "It has to feel like an *answer*, not an [[interruption.]]",
+        ],
+        note: "(save this before your next pop-up)",
+      },
+    ],
+    article: [
+      "Clippy didn't fail because it gave bad advice. It failed because nobody asked for it.",
+      "In 1997, the animated paperclip arrived in Office 97 as the default assistant. By 2001, Office XP switched it off by default. By 2007, it was gone for good. Microsoft even sold Office XP by mocking Clippy, and a Clippy mascot begged for his job back at the launch event.",
+      "Most of what we do in a document runs on autopilot. Type it, format it, save it. Advice nobody asked for doesn't feel like help. It feels like being told you're doing it wrong.",
+      "Clippy popped up based on what you typed, not on whether you were stuck. Help that arrives uninvited reads as a judgment.",
+      "It was also hard to escape. Its own designer later said people hated it and wanted to switch it off, but couldn't see how. Help you can't dismiss starts to feel like a trap.",
+      "Then there was the timing. A pop-up mid-sentence pulls attention off the task and makes you rebuild your train of thought.",
+      "And the face made it worse. Give software eyes and people expect it to have manners. A cartoon that keeps butting in feels rude, not just unhelpful.",
+      "Helpful on paper. Hated on screen.",
+      "The takeaway for anyone building a product: helpful isn't automatically welcome. It has to feel like an answer, not an interruption.",
+    ],
+  },
   {
     slug: "ferrari",
     kind: "Deep dive",
@@ -851,7 +965,7 @@ const RAW_POSTS: Post[] = [
 ];
 
 /** Posts whose slides are cream (light) apart from the dark takeaway. */
-const LIGHT_POSTS = ["costco-hot-dog", "nike-fuelband"];
+const LIGHT_POSTS = ["clippy", "costco-hot-dog", "nike-fuelband"];
 
 export const POSTS: Post[] = RAW_POSTS.map((p) =>
   LIGHT_POSTS.includes(p.slug)

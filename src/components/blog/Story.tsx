@@ -205,8 +205,9 @@ function Segmented({
           role="tab"
           aria-selected={i === value}
           onClick={() => onChange(i)}
-          className={`rounded-full font-semibold transition-colors duration-200 ${i === value ? "bg-coral text-[#2d1642]" : c.segOff
-            }`}
+          className={`rounded-full font-semibold transition-colors duration-200 ${
+            i === value ? "bg-coral text-[#2d1642]" : c.segOff
+          }`}
           style={{ fontSize: u(30), padding: `${u(12)} ${u(30)}` }}
         >
           {o}
@@ -237,8 +238,9 @@ function Frame({
 }) {
   return (
     <div
-      className={`relative h-full w-full overflow-hidden ${dark ? "bg-[#371a44] text-[#f6f0e8]" : "bg-[#f3ede8] text-[#2d1642]"
-        }`}
+      className={`relative h-full w-full overflow-hidden ${
+        dark ? "bg-[#371a44] text-[#f6f0e8]" : "bg-[#f3ede8] text-[#2d1642]"
+      }`}
     >
       <div
         className="absolute"
@@ -310,6 +312,7 @@ function CoverSlide({
 }: SlideProps<Extract<Slide, { kind: "cover" }>>) {
   const dark = s.dark ?? true;
   const top = s.yearsAt === "top";
+  const above = s.yearsAt === "above";
   return (
     <Frame
       dark={dark}
@@ -369,14 +372,26 @@ function CoverSlide({
             delay={0.5}
             className={`absolute text-coral ${HAND}`}
             style={{
-              ...(top
-                ? { right: u(-6), top: u(70), fontSize: u(66), rotate: "-3deg" }
-                : {
-                  right: u(-36),
-                  bottom: u(12),
-                  fontSize: u(78),
-                  rotate: "-6deg",
-                }),
+              ...(above
+                ? {
+                    right: u(-30),
+                    top: u(-100),
+                    fontSize: u(66),
+                    rotate: "-3deg",
+                  }
+                : top
+                  ? {
+                      right: u(-6),
+                      top: u(70),
+                      fontSize: u(66),
+                      rotate: "-3deg",
+                    }
+                  : {
+                      right: u(-36),
+                      bottom: u(12),
+                      fontSize: u(78),
+                      rotate: "-6deg",
+                    }),
               lineHeight: 1,
               whiteSpace: "nowrap",
             }}
@@ -1199,10 +1214,11 @@ function TakeawaySlide({
             href={post.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`rounded-full border-2 font-semibold transition-colors ${dark
-              ? "border-white/30 text-[#f6f0e8] hover:border-white/70"
-              : "border-[#3a1f55]/30 text-[#3a1f55] hover:border-[#3a1f55]/70"
-              }`}
+            className={`rounded-full border-2 font-semibold transition-colors ${
+              dark
+                ? "border-white/30 text-[#f6f0e8] hover:border-white/70"
+                : "border-[#3a1f55]/30 text-[#3a1f55] hover:border-[#3a1f55]/70"
+            }`}
             style={{ fontSize: u(32), padding: `${u(18)} ${u(40)}` }}
           >
             See it on LinkedIn
@@ -1349,12 +1365,13 @@ export function Story({ post }: { post: Post }) {
             className="group flex h-6 flex-1 items-center"
           >
             <span
-              className={`h-1.5 w-full rounded-full transition-colors duration-300 ${i === active
-                ? "bg-coral"
-                : i < active
-                  ? "bg-plum/60"
-                  : "bg-line group-hover:bg-faint/50"
-                }`}
+              className={`h-1.5 w-full rounded-full transition-colors duration-300 ${
+                i === active
+                  ? "bg-coral"
+                  : i < active
+                    ? "bg-plum/60"
+                    : "bg-line group-hover:bg-faint/50"
+              }`}
             />
           </button>
         ))}
