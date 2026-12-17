@@ -93,6 +93,23 @@ export function Product() {
   const [sector, setSector] = useState<Sector>("Fintech");
   const data = SECTORS[sector];
 
+  // The Fintech view is very tall (the pinned scroll area), the Healthtech view is short.
+  // If you switch while scrolled down inside the Fintech part, the page gets shorter under
+  // you and you would land in the next section. So after a switch, if the top of this
+  // section is above the screen, bring it back into view.
+  const sectionRef = useRef<HTMLElement>(null);
+  const firstSwitch = useRef(true);
+  useEffect(() => {
+    if (firstSwitch.current) {
+      firstSwitch.current = false;
+      return;
+    }
+    const el = sectionRef.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    if (window.scrollY > top) window.scrollTo({ top, behavior: "auto" });
+  }, [sector]);
+
   // Live "data" feel -------------------------------------------------------
   const reduce = useReducedMotion();
   const dashRef = useRef<HTMLDivElement>(null);
@@ -202,7 +219,7 @@ export function Product() {
   );
 
   return (
-    <section id="product" className="bg-warm py-16 md:py-24">
+    <section id="product" ref={sectionRef} className="bg-warm py-16 md:py-24">
       <Container>
         {sector === "Fintech" ? (
           <SameProfile header={head} />
