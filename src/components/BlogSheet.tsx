@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { normalizePath } from "@/lib/routes";
 import { Container } from "./Container";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 import { CloseIcon } from "./Icons";
 import { BlogIndex } from "./blog/BlogIndex";
 
@@ -23,7 +24,8 @@ export function BlogSheet() {
     const openedInApp = useRef(false);
     useEffect(() => {
         if (isOpen) {
-            if (prevPath.current !== null && prevPath.current !== "/blog") openedInApp.current = true;
+            if (prevPath.current !== null && prevPath.current !== "/blog")
+                openedInApp.current = true;
         } else {
             lastPage.current = pathname;
         }
@@ -39,7 +41,9 @@ export function BlogSheet() {
         }
     }, [router]);
 
-    return <AnimatePresence>{isOpen && <Sheet onClose={close} />}</AnimatePresence>;
+    return (
+        <AnimatePresence>{isOpen && <Sheet onClose={close} />}</AnimatePresence>
+    );
 }
 
 function Sheet({ onClose }: { onClose: () => void }) {
@@ -72,18 +76,21 @@ function Sheet({ onClose }: { onClose: () => void }) {
             transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
             className="fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-warm text-ink"
         >
-            <div className="sticky top-0 z-10 border-b border-line bg-white/90 backdrop-blur-md">
+            <div className="sticky top-0 z-10 border-b border-line bg-page/90 backdrop-blur-md">
                 <Container className="flex h-[72px] items-center justify-between">
                     <Logo className="h-7 w-auto" />
-                    <button
-                        ref={closeRef}
-                        type="button"
-                        onClick={onClose}
-                        className="group flex items-center gap-2 rounded-full border border-line py-2 pl-4 pr-3 text-[14px] font-medium text-nav transition hover:border-plum hover:text-plum active:scale-95"
-                    >
-                        Close
-                        <CloseIcon className="size-4 transition-transform duration-300 group-hover:rotate-90" />
-                    </button>
+                    <div className="flex items-center gap-2">
+                        <ThemeToggle />
+                        <button
+                            ref={closeRef}
+                            type="button"
+                            onClick={onClose}
+                            className="group flex items-center gap-2 rounded-full border border-line py-2 pl-4 pr-3 text-[14px] font-medium text-nav transition hover:border-plum hover:text-plum active:scale-95"
+                        >
+                            Close
+                            <CloseIcon className="size-4 transition-transform duration-300 group-hover:rotate-90" />
+                        </button>
+                    </div>
                 </Container>
             </div>
             <BlogIndex />

@@ -12,12 +12,12 @@ export function PostPage({ post }: { post: Post }) {
 
   return (
     <article>
-      <section className="bg-white pb-10 pt-10 md:pb-14 md:pt-14">
+      <section className="bg-page pb-10 pt-10 md:pb-14 md:pt-14">
         <Container>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <Link
               href="/blog"
-              className="group inline-flex items-center gap-2 rounded-full border border-line bg-white py-2 pl-3 pr-4 text-[14px] font-medium text-nav transition hover:border-plum hover:text-plum active:scale-95"
+              className="group inline-flex items-center gap-2 rounded-full border border-line bg-card py-2 pl-3 pr-4 text-[14px] font-medium text-nav transition hover:border-plum hover:text-plum active:scale-95"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -50,7 +50,7 @@ export function PostPage({ post }: { post: Post }) {
             {post.tags.map((t) => (
               <li
                 key={t}
-                className="rounded-full border border-line bg-white px-3 py-1 font-mono text-[12px] text-muted"
+                className="rounded-full border border-line bg-card px-3 py-1 font-mono text-[12px] text-muted"
               >
                 #{t}
               </li>
@@ -91,28 +91,26 @@ export function PostPage({ post }: { post: Post }) {
                 )}
               </div>
 
-
-
               <a
                 href={post.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-plum underline-offset-4 hover:underline"
               >
-                Follow PSYFI LAB on LinkedIn →
+                Follow PsyFi on LinkedIn →
               </a>
             </div>
           </div>
         </Container>
       </section>
 
-      <section className="bg-white py-16 md:py-24">
+      <section className="bg-page py-16 md:py-24">
         <Container>
           <div className="rounded-[28px] bg-plum px-7 py-12 text-center md:px-16 md:py-16">
-            <h2 className="mx-auto max-w-[640px] text-[clamp(1.8rem,3.6vw,2.75rem)] font-bold leading-[1.1] tracking-[-0.025em] text-white [font-family:var(--font-heading)]">
+            <h2 className="mx-auto max-w-[640px] text-[clamp(1.8rem,3.6vw,2.75rem)] font-bold leading-[1.1] tracking-[-0.025em] text-onplum [font-family:var(--font-heading)]">
               Is your product giving users help, or homework?
             </h2>
-            <p className="mx-auto mt-4 max-w-[520px] text-[17px] leading-7 text-[#d9cbe8]">
+            <p className="mx-auto mt-4 max-w-[520px] text-[17px] leading-7 text-onplum/80">
               We run a short diagnostic to find where behaviour holds your users back.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">

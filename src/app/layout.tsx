@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Hanken_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
+import { LogoFilters } from "@/components/Logo";
 
 const heading = Space_Grotesk({
   subsets: ["latin"],
@@ -31,10 +32,31 @@ export const metadata: Metadata = {
   openGraph: { siteName: "PsyFi", type: "website" },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+/**
+ * Runs before the page paints so there is no white flash in dark mode.
+ * Uses the visitor's saved choice; if there is none, follows their device setting.
+ * (To always start in light mode instead, delete the matchMedia part.)
+ */
+const THEME_SCRIPT = `try{var t=localStorage.getItem("psyfi-theme");if(t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}`;
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en" className={`${heading.variable} ${body.variable} ${mono.variable}`}>
-      <body>{children}</body>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${heading.variable} ${body.variable} ${mono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body>
+        <LogoFilters />
+        {children}
+      </body>
     </html>
   );
 }

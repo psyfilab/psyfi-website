@@ -35,14 +35,14 @@ const COLUMNS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-white pt-12 md:pt-16">
+    <footer className="border-t border-line bg-page pt-12 md:pt-16">
       <Container>
         <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
           <div>
             <Logo className="h-[30px] w-auto" />
             <p className="mt-4 max-w-[260px] text-[16px] leading-6 text-muted">
-              A behavioural intelligence lab. We measure, model, and move human behaviour with
-              precision.
+              A behavioural intelligence lab. We measure, model, and move human
+              behaviour with precision.
             </p>
           </div>
 
@@ -57,7 +57,7 @@ export function Footer() {
                     <li key={label}>
                       <SiteLink
                         href={href}
-                        className="text-left text-[16px] leading-6 text-[#3a2a4d] transition-colors hover:text-coral-ink"
+                        className="text-left text-[16px] leading-6 text-nav transition-colors hover:text-coral-ink"
                       >
                         {label}
                       </SiteLink>
@@ -71,7 +71,10 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col gap-3 pb-10 text-[15px] text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 PsyFi Lab · psyfilab.com</p>
-          <a href="mailto:shreya@psyfilab.com" className="font-mono text-faint hover:text-coral-ink">
+          <a
+            href="mailto:shreya@psyfilab.com"
+            className="font-mono text-faint hover:text-coral-ink"
+          >
             shreya@psyfilab.com
           </a>
         </div>

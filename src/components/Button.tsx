@@ -7,16 +7,16 @@ import { SiteLink } from "./SiteLink";
 
 const variants = {
   /** Small plum button for the header */
-  dark: "h-[37px] rounded-lg bg-plum px-[17px] text-[15px] font-medium text-white hover:-translate-y-0.5 hover:bg-[#451a63] hover:shadow-[0_10px_24px_-10px_rgba(50,18,74,0.7)] active:translate-y-0 active:scale-[0.98]",
+  dark: "h-[37px] rounded-lg bg-plum px-[17px] text-[15px] font-medium text-onplum hover:-translate-y-0.5 hover:bg-plum-hover hover:shadow-[0_10px_24px_-10px_rgba(50,18,74,0.7)] active:translate-y-0 active:scale-[0.98]",
   /** Big coral call to action */
   primary:
-    "h-[53px] rounded-[10px] bg-coral px-[29px] text-[17px] font-semibold text-plum shadow-[0_10px_30px_-8px_rgba(238,120,103,0.55)] hover:-translate-y-0.5 hover:bg-[#f28676] hover:shadow-[0_16px_36px_-8px_rgba(238,120,103,0.75)] active:translate-y-0 active:scale-[0.98]",
+    "h-[53px] rounded-[10px] bg-coral px-[29px] text-[17px] font-semibold text-brand shadow-[0_10px_30px_-8px_rgba(238,120,103,0.55)] hover:-translate-y-0.5 hover:bg-[#f28676] hover:shadow-[0_16px_36px_-8px_rgba(238,120,103,0.75)] active:translate-y-0 active:scale-[0.98]",
   /** Big outlined button */
   outline:
-    "h-[53px] rounded-[10px] border-2 border-[#ddd6e7] bg-white px-[27px] text-[17px] font-semibold text-plum hover:-translate-y-0.5 hover:border-plum hover:bg-plum hover:text-white active:translate-y-0 active:scale-[0.98]",
-  /** Big white button for dark backgrounds */
+    "h-[53px] rounded-[10px] border-2 border-edge bg-card px-[27px] text-[17px] font-semibold text-plum hover:-translate-y-0.5 hover:border-plum hover:bg-plum hover:text-onplum active:translate-y-0 active:scale-[0.98]",
+  /** Big button for the accent blocks (white on dark plum, plum on soft lavender) */
   white:
-    "h-[53px] rounded-[10px] bg-white px-[29px] text-[17px] font-semibold text-plum hover:-translate-y-0.5 hover:bg-[#f4efff] hover:shadow-[0_14px_30px_-10px_rgba(255,255,255,0.35)] active:translate-y-0 active:scale-[0.98]",
+    "h-[53px] rounded-[10px] bg-onplum px-[29px] text-[17px] font-semibold text-plum hover:-translate-y-0.5 hover:bg-onplum-hover hover:shadow-[0_14px_30px_-10px_rgba(0,0,0,0.35)] active:translate-y-0 active:scale-[0.98]",
 } as const;
 
 type ButtonProps = {
@@ -57,6 +57,7 @@ export function Button({
       </button>
     );
   }
+
   // Links inside this site use clean URLs and glide instead of reloading
   if (href && href.startsWith("/")) {
     return (

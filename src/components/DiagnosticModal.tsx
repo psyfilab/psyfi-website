@@ -20,7 +20,9 @@ import { ArrowRightIcon, CheckIcon, CloseIcon } from "./Icons";
 /* Context: any button can call useDiagnostic().open()                 */
 /* ------------------------------------------------------------------ */
 
-const DiagnosticContext = createContext<{ open: () => void }>({ open: () => { } });
+const DiagnosticContext = createContext<{ open: () => void }>({
+    open: () => { },
+});
 export const useDiagnostic = () => useContext(DiagnosticContext);
 
 export function DiagnosticProvider({ children }: { children: ReactNode }) {
@@ -54,7 +56,7 @@ export function DiagnosticProvider({ children }: { children: ReactNode }) {
 type Status = "idle" | "sending" | "success" | "error";
 
 const input =
-    "h-[46px] w-full rounded-xl border-2 border-[#d9d5e0] bg-white px-[15px] text-[16px] text-ink outline-none transition placeholder:text-[#7a7388] focus:border-plum";
+    "h-[46px] w-full rounded-xl border-2 border-edge bg-card px-[15px] text-[16px] text-ink outline-none transition placeholder:text-faint focus:border-plum";
 
 function Modal({ onClose }: { onClose: () => void }) {
     const [status, setStatus] = useState<Status>("idle");
@@ -110,14 +112,14 @@ function Modal({ onClose }: { onClose: () => void }) {
                 aria-label="Close"
                 tabIndex={-1}
                 onClick={onClose}
-                className="absolute inset-0 cursor-default bg-ink/45 backdrop-blur-[6px]"
+                className="absolute inset-0 cursor-default bg-[#1a0b2a]/45 backdrop-blur-[6px]"
             />
 
             <motion.div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="diagnostic-title"
-                className="relative my-auto w-full max-w-[460px] rounded-[28px] bg-white p-7 shadow-[0_30px_80px_-20px_rgba(26,11,42,0.5)]"
+                className="relative my-auto w-full max-w-[460px] rounded-[28px] border border-line bg-card p-7 shadow-[0_30px_80px_-20px_rgba(26,11,42,0.5)]"
                 initial={{ opacity: 0, y: 16, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.98 }}
@@ -127,14 +129,14 @@ function Modal({ onClose }: { onClose: () => void }) {
                     type="button"
                     onClick={onClose}
                     aria-label="Close dialog"
-                    className="absolute right-7 top-7 flex size-[34px] items-center justify-center rounded-lg bg-[#f2f0f6] text-muted transition hover:bg-[#e8e4ef] hover:text-ink"
+                    className="absolute right-7 top-7 flex size-[34px] items-center justify-center rounded-lg bg-panel text-muted transition hover:bg-tint hover:text-ink"
                 >
                     <CloseIcon className="size-[18px]" />
                 </button>
 
                 {done ? (
                     <div className="flex flex-col items-center px-2 pb-1 pt-6 text-center">
-                        <div className="flex size-14 items-center justify-center rounded-full bg-[#e4f1e8] text-[#3f8f5f]">
+                        <div className="flex size-14 items-center justify-center rounded-full bg-[#e4f1e8] text-[#3f8f5f] dark:bg-[#1d3a2b] dark:text-[#6fd39a]">
                             <CheckIcon className="size-7" />
                         </div>
                         <h2
@@ -144,12 +146,13 @@ function Modal({ onClose }: { onClose: () => void }) {
                             Signal received.
                         </h2>
                         <p className="mt-2 max-w-[380px] text-[16px] leading-[1.6] text-muted">
-                            We&apos;ll be in touch within two working days to scope your sprint.
+                            We&apos;ll be in touch within two working days to scope your
+                            sprint.
                         </p>
                         <button
                             type="button"
                             onClick={onClose}
-                            className="mt-6 h-[44px] rounded-[10px] border-2 border-[#ddd6e7] px-6 text-[15px] font-semibold text-plum transition hover:border-plum"
+                            className="mt-6 h-[44px] rounded-[10px] border-2 border-edge px-6 text-[15px] font-semibold text-plum transition hover:border-plum"
                         >
                             Close
                         </button>
@@ -166,11 +169,16 @@ function Modal({ onClose }: { onClose: () => void }) {
                             Book a behavioural diagnostic
                         </h2>
                         <p className="mt-3 text-[16px] leading-[1.6] text-muted">
-                            Tell us where users hesitate. We&apos;ll decode the friction and design the nudges.
+                            Tell us where users hesitate. We&apos;ll decode the friction and
+                            design the nudges.
                         </p>
 
                         <form onSubmit={onSubmit} className="mt-6 flex flex-col gap-3">
-                            <input type="hidden" name="_subject" value="New diagnostic request: PsyFi website" />
+                            <input
+                                type="hidden"
+                                name="_subject"
+                                value="New diagnostic request — PsyFi website"
+                            />
                             {/* honeypot: hidden from people, bots fill it in */}
                             <input
                                 type="text"
@@ -206,18 +214,24 @@ function Modal({ onClose }: { onClose: () => void }) {
                             />
 
                             {status === "error" && (
-                                <p role="alert" className="text-[14px] text-[#c0392b]">
-                                    Couldn&apos;t send that. Please try again or email {CONTACT_EMAIL}.
+                                <p
+                                    role="alert"
+                                    className="text-[14px] text-[#c0392b] dark:text-[#ff8a7a]"
+                                >
+                                    Couldn&apos;t send that. Please try again or email{" "}
+                                    {CONTACT_EMAIL}.
                                 </p>
                             )}
 
                             <button
                                 type="submit"
                                 disabled={status === "sending"}
-                                className="mt-3 inline-flex h-[46px] items-center gap-2.5 self-start rounded-[10px] bg-coral px-6 text-[16px] font-semibold text-plum shadow-[0_10px_30px_-8px_rgba(238,120,103,0.55)] transition hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
+                                className="mt-3 inline-flex h-[46px] items-center gap-2.5 self-start rounded-[10px] bg-coral px-6 text-[16px] font-semibold text-brand shadow-[0_10px_30px_-8px_rgba(238,120,103,0.55)] transition hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
                             >
                                 {status === "sending" ? "Sending…" : "Request diagnostic"}
-                                {status !== "sending" && <ArrowRightIcon className="size-[18px]" />}
+                                {status !== "sending" && (
+                                    <ArrowRightIcon className="size-[18px]" />
+                                )}
                             </button>
                         </form>
                     </>

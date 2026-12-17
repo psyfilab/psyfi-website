@@ -13,24 +13,38 @@ function Radar() {
       fill="none"
     >
       {/* crosshair */}
-      <path d="M0 -202V202" stroke="#ece6f4" strokeWidth="1.5" />
-      <path d="M-202 0H900" stroke="#ece6f4" strokeWidth="1.5" />
+      <path
+        d="M0 -202V202"
+        style={{ stroke: "var(--radar-1)" }}
+        strokeWidth="1.5"
+      />
+      <path
+        d="M-202 0H900"
+        style={{ stroke: "var(--radar-1)" }}
+        strokeWidth="1.5"
+      />
       {/* rings */}
-      <circle r="169" stroke="#e0d7ee" strokeWidth="1.5" />
-      <circle r="117" stroke="#e0d7ee" strokeWidth="1.5" />
-      <circle r="65" stroke="#b79ad3" strokeWidth="1.5" />
+      <circle r="169" style={{ stroke: "var(--radar-2)" }} strokeWidth="1.5" />
+      <circle r="117" style={{ stroke: "var(--radar-2)" }} strokeWidth="1.5" />
+      <circle r="65" style={{ stroke: "var(--radar-3)" }} strokeWidth="1.5" />
 
       {/* coral dot (orbits, with a pulse) */}
       <g className="orbit-a">
-        <circle cx="69" cy="-71" r="30" stroke="#f7c9c1" strokeWidth="1.5" />
+        <circle
+          cx="69"
+          cy="-71"
+          r="30"
+          style={{ stroke: "var(--radar-4)" }}
+          strokeWidth="1.5"
+        />
         <circle className="pulse-ring" cx="69" cy="-71" r="14" fill="#ee7867" />
         <circle cx="69" cy="-71" r="14" fill="#ee7867" />
       </g>
 
       {/* small purple dots (orbit the other way) */}
       <g className="orbit-b">
-        <circle cx="-34" cy="-96" r="4" fill="#c9b5de" />
-        <circle cx="-59" cy="52" r="7" fill="#a47bc9" />
+        <circle cx="-34" cy="-96" r="4" style={{ fill: "var(--radar-5)" }} />
+        <circle cx="-59" cy="52" r="7" style={{ fill: "var(--radar-6)" }} />
       </g>
     </svg>
   );
@@ -38,7 +52,10 @@ function Radar() {
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-white pb-16 pt-14 sm:pb-20 sm:pt-[96px]">
+    <section
+      id="top"
+      className="relative overflow-hidden bg-page pb-16 pt-14 sm:pb-20 sm:pt-[96px]"
+    >
       <Container className="relative">
         <Radar />
 
@@ -48,16 +65,16 @@ export function Hero() {
 
         <Reveal delay={0.1} y={28} blur>
           <h1 className="mt-7 max-w-[680px] text-[clamp(2.5rem,6.2vw,4.5rem)] font-bold leading-[1.07] tracking-[-0.025em] text-ink [font-family:var(--font-heading)]">
-            Acquisition opens the door. <span className="text-coral">Behaviour</span> moves them
-            through it.
+            Acquisition opens the door.{" "}
+            <span className="text-coral">Behaviour</span> moves them through it.
           </h1>
         </Reveal>
 
         <Reveal delay={0.25}>
           <p className="mt-8 max-w-[565px] text-[20px] leading-[1.6] text-muted">
-            PSYFI converts user behaviour into standardized decision signals — so your fintech or
-            healthtech can price risk, predict adherence, and improve acquisition quality with
-            confidence.
+            PSYFI converts user behaviour into standardized decision signals —
+            so your fintech or healthtech can price risk, predict adherence, and
+            improve acquisition quality with confidence.
           </p>
         </Reveal>
 

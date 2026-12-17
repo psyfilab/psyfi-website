@@ -27,7 +27,11 @@ export function MobileMenu({ links }: MobileMenuProps) {
                 onClick={() => setOpen((o) => !o)}
                 className="flex size-[37px] items-center justify-center rounded-lg border border-line text-nav transition hover:border-plum active:scale-95"
             >
-                {open ? <CloseIcon className="size-5" /> : <MenuIcon className="size-5" />}
+                {open ? (
+                    <CloseIcon className="size-5" />
+                ) : (
+                    <MenuIcon className="size-5" />
+                )}
             </button>
 
             <AnimatePresence>
@@ -37,7 +41,7 @@ export function MobileMenu({ links }: MobileMenuProps) {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
                         transition={{ duration: 0.2 }}
-                        className="absolute inset-x-0 top-full border-b border-line bg-white px-6 pb-4 pt-2 shadow-[0_20px_40px_-20px_rgba(26,11,42,0.25)]"
+                        className="absolute inset-x-0 top-full border-b border-line bg-page px-6 pb-4 pt-2 shadow-[0_20px_40px_-20px_rgba(26,11,42,0.25)]"
                     >
                         <ul>
                             {links.map(({ label, href }, i) => (

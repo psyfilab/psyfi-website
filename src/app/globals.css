@@ -1,28 +1,141 @@
 @import "tailwindcss";
 
+/* Dark mode is the .dark class on <html> (set by the toggle, remembered in localStorage). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---- Light palette (the original look) ---- */
+:root {
+  color-scheme: light;
+  --c-page: #ffffff;
+  /* page background */
+  --c-card: #ffffff;
+  /* cards, panels, inputs */
+  --c-warm: #f8f6f4;
+  /* alternate section background */
+  --c-plum: #32124a;
+  /* buttons, accent blocks, accent text */
+  --c-plum-hover: #451a63;
+  --c-deep: #1a0a25;
+  /* stats band */
+  --c-onplum: #ffffff;
+  /* text on plum / deep blocks */
+  --c-onplum-hover: #f4efff;
+  --c-brand: #32124a;
+  /* fixed plum (text on coral buttons) */
+  --c-ink: #1a0b2a;
+  --c-nav: #2d1b45;
+  --c-muted: #5e5470;
+  --c-faint: #8a809a;
+  --c-coral: #ee7867;
+  --c-coral-ink: #e2634f;
+  --c-line: #e6e1ec;
+  --c-edge: #ddd6e7;
+  /* stronger borders (outline buttons) */
+  --c-tint: #ede6f6;
+  --c-panel: #efebf4;
+  /* inset panels / toggles */
+  --c-frame: #f1eef6;
+  /* dashboard frame */
+  --c-dot: #d3cedb;
+  --c-track: #d3c6df;
+  --c-trackedge: #cdbfd9;
+  --c-cust: #7a5c8f;
+  --c-fact: #3b2d4d;
+  --c-badge: #fff4f1;
+  --c-badge-edge: #f6cfc7;
+  --c-glow: rgba(180, 74, 104, 0.42);
+  --c-node: #2a1540;
+  /* dots on dark cards */
+  --heat-0: #fbe3de;
+  --heat-1: #f8cdc5;
+  --heat-2: #f29a8b;
+  --heat-3: #ee7867;
+  --radar-1: #ece6f4;
+  --radar-2: #e0d7ee;
+  --radar-3: #b79ad3;
+  --radar-4: #f7c9c1;
+  --radar-5: #c9b5de;
+  --radar-6: #a47bc9;
+  --shimmer-a: #e2634f;
+  --shimmer-b: #ffb4a6;
+}
+
+/* ---- Dark palette: deep plum page, soft lavender accent blocks ---- */
+html.dark {
+  color-scheme: dark;
+  --c-page: #150a20;
+  --c-card: #261538;
+  --c-warm: #1d0f2b;
+  --c-plum: #e3d5f4;
+  --c-plum-hover: #f3ecfb;
+  --c-deep: #ece5f6;
+  --c-onplum: #2a0f3f;
+  --c-onplum-hover: #3d1a58;
+  --c-brand: #32124a;
+  --c-ink: #f5f0fa;
+  --c-nav: #e6def0;
+  --c-muted: #b9aecb;
+  --c-faint: #9a8db0;
+  --c-coral: #ee7867;
+  --c-coral-ink: #f59384;
+  --c-line: #3a2752;
+  --c-edge: #4a3466;
+  --c-tint: #34214a;
+  --c-panel: #2a1a3d;
+  --c-frame: #2a1a3d;
+  --c-dot: #4a3a60;
+  --c-track: #4a3466;
+  --c-trackedge: #5d4580;
+  --c-cust: #b9a3d0;
+  --c-fact: #d6cce4;
+  --c-badge: rgba(238, 120, 103, 0.12);
+  --c-badge-edge: rgba(238, 120, 103, 0.35);
+  --c-glow: rgba(190, 90, 120, 0.28);
+  --c-node: #f6f0fc;
+  --heat-0: #3b2440;
+  --heat-1: #5a2f45;
+  --heat-2: #b8564f;
+  --heat-3: #ee7867;
+  --radar-1: #2a1a3d;
+  --radar-2: #3a2752;
+  --radar-3: #7a5c9f;
+  --radar-4: #6b3a45;
+  --radar-5: #6e5990;
+  --radar-6: #a47bc9;
+  --shimmer-a: #f59384;
+  --shimmer-b: #ffd9d2;
+}
+
 @theme inline {
-  /* Brand palette */
-  --color-plum: #32124a;
-  /* buttons, CTA card */
-  --color-deep: #1a0a25;
-  /* stats band, dashboard sidebar */
-  --color-ink: #1a0b2a;
-  /* headings */
-  --color-nav: #2d1b45;
-  /* nav links */
-  --color-muted: #5e5470;
-  /* body copy */
-  --color-faint: #8a809a;
-  /* small labels */
-  --color-coral: #ee7867;
-  --color-coral-ink: #e2634f;
-  /* eyebrow text */
-  --color-line: #e6e1ec;
-  /* hairlines + card borders */
-  --color-tint: #ede6f6;
-  /* icon tiles */
-  --color-warm: #f8f6f4;
-  /* product section background */
+  /* Brand palette (values come from the variables above, so they switch with the theme) */
+  --color-page: var(--c-page);
+  --color-card: var(--c-card);
+  --color-warm: var(--c-warm);
+  --color-plum: var(--c-plum);
+  --color-plum-hover: var(--c-plum-hover);
+  --color-deep: var(--c-deep);
+  --color-onplum: var(--c-onplum);
+  --color-onplum-hover: var(--c-onplum-hover);
+  --color-brand: var(--c-brand);
+  --color-ink: var(--c-ink);
+  --color-nav: var(--c-nav);
+  --color-muted: var(--c-muted);
+  --color-faint: var(--c-faint);
+  --color-coral: var(--c-coral);
+  --color-coral-ink: var(--c-coral-ink);
+  --color-line: var(--c-line);
+  --color-edge: var(--c-edge);
+  --color-tint: var(--c-tint);
+  --color-panel: var(--c-panel);
+  --color-frame: var(--c-frame);
+  --color-dot: var(--c-dot);
+  --color-track: var(--c-track);
+  --color-trackedge: var(--c-trackedge);
+  --color-cust: var(--c-cust);
+  --color-fact: var(--c-fact);
+  --color-badge: var(--c-badge);
+  --color-badge-edge: var(--c-badge-edge);
+  --color-node: var(--c-node);
 
   /* Fonts (loaded in layout.tsx) */
   --font-heading: var(--font-heading-src), system-ui, sans-serif;
@@ -37,10 +150,23 @@ html {
 
 body {
   margin: 0;
-  background: #fff;
+  background: var(--c-page);
   color: var(--color-ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Smooth colour change when the theme is switched (set briefly by the toggle) */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    fill 0.35s ease,
+    stroke 0.35s ease !important;
 }
 
 /* Keep anchored sections clear of the sticky header */
@@ -107,7 +233,7 @@ section[id] {
 
 @media (prefers-reduced-motion: no-preference) {
   .shimmer-text {
-    background: linear-gradient(110deg, #e2634f 35%, #ffb4a6 50%, #e2634f 65%);
+    background: linear-gradient(110deg, var(--shimmer-a) 35%, var(--shimmer-b) 50%, var(--shimmer-a) 65%);
     background-size: 250% 100%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -147,7 +273,6 @@ section[id] {
   .partners-track {
     animation: partners-scroll 32s linear infinite;
   }
-
 }
 
 /* Process: the letters of DESIGN fade to coral in a wave */
@@ -155,7 +280,7 @@ section[id] {
 
   0%,
   100% {
-    color: #fff;
+    color: var(--c-onplum);
   }
 
   50% {

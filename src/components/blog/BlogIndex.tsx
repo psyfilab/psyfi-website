@@ -27,7 +27,7 @@ function PostCard({ post }: { post: Post }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group grid items-center gap-8 rounded-[28px] border border-line bg-white p-5 transition-shadow hover:shadow-[0_30px_60px_-36px_rgba(26,11,42,0.45)] md:grid-cols-[minmax(0,380px)_1fr] md:gap-14 md:p-8"
+      className="group grid items-center gap-8 rounded-[28px] border border-line bg-card p-5 transition-shadow hover:shadow-[0_30px_60px_-36px_rgba(26,11,42,0.45)] md:grid-cols-[minmax(0,380px)_1fr] md:gap-14 md:p-8"
     >
       <Cover post={post} />
       <div>
@@ -45,7 +45,7 @@ function PostCard({ post }: { post: Post }) {
             </li>
           ))}
         </ul>
-        <span className="mt-7 inline-flex h-[49px] items-center gap-2.5 rounded-[10px] bg-plum px-6 font-semibold text-white transition group-hover:bg-[#451a63]">
+        <span className="mt-7 inline-flex h-[49px] items-center gap-2.5 rounded-[10px] bg-plum px-6 font-semibold text-onplum transition group-hover:bg-plum-hover">
           Swipe through the story
           <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
         </span>
@@ -57,7 +57,7 @@ function PostCard({ post }: { post: Post }) {
 export function BlogIndex() {
   return (
     <>
-      <section className="bg-white pb-12 pt-14 md:pb-16 md:pt-20">
+      <section className="bg-page pb-12 pt-14 md:pb-16 md:pt-20">
         <Container>
           <Eyebrow>The PsyFi blog</Eyebrow>
           <h1 className="mt-5 max-w-[820px] text-[clamp(2.4rem,6vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.03em] text-ink [font-family:var(--font-heading)]">

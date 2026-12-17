@@ -4,25 +4,19 @@ import { Reveal } from "./Reveal";
 /** Files live in /public (names are case-sensitive on the live server). */
 const BASE = "h-14 sm:h-[72px] md:h-24";
 
-type Partner = {
-    name: string;
-    src: string;
-    cls: string;
-    /** Wordmark shown next to the logo, in one bold style */
-    label?: string;
-};
-
-const PARTNERS: Partner[] = [
+const PARTNERS = [
     { name: "Deepvue", src: "/deepvue.jpg", cls: BASE },
-    {
-        name: "Curate by WTF",
-        src: "/curate.svg",
-        cls: "size-9 sm:size-10 md:size-11 rounded-lg sm:rounded-xl object-contain",
-        label: "Curate by WTF",
-    },
+    // WTF's logo is a square tile with its own yellow background, so round the corners
+    { name: "WTF", src: "/wtf.jpeg", cls: "h-20 sm:h-28 md:h-36 rounded-3xl" },
     // Adagio's file has a lot of empty space around the artwork, so it needs a taller box
-    { name: "Adagio VR", src: "/adaigo.png", cls: "h-[88px] sm:h-[116px] md:h-40" },
+    {
+        name: "Adagio VR",
+        src: "/adaigo.png",
+        cls: "h-[88px] sm:h-[116px] md:h-40",
+    },
 ];
+
+/** In dark mode the logos sit on a white plate, because their files have light backgrounds. */
 
 /** How many times the three logos repeat inside one half of the loop. */
 const REPEAT = 4;
@@ -39,28 +33,13 @@ function LogoSet({ hidden = false }: { hidden?: boolean }) {
                         key={`${r}-${p.name}`}
                         className={`shrink-0 px-10 md:px-16 ${r > 0 ? "partners-extra" : ""}`}
                     >
-                        {p.label ? (
-                            <div className="flex items-center gap-2.5 sm:gap-3 md:gap-3.5">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                    src={p.src}
-                                    alt=""
-                                    draggable={false}
-                                    className={`shrink-0 select-none ${p.cls}`}
-                                />
-                                <span className="shrink-0 whitespace-nowrap text-[20px] font-bold leading-none tracking-[-0.03em] text-ink [font-family:var(--font-heading)] sm:text-[24px] md:text-[30px]">
-                                    {p.label}
-                                </span>
-                            </div>
-                        ) : (
-                            /* eslint-disable-next-line @next/next/no-img-element */
-                            <img
-                                src={p.src}
-                                alt={hidden ? "" : p.name}
-                                draggable={false}
-                                className={`w-auto select-none mix-blend-multiply ${p.cls}`}
-                            />
-                        )}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                            src={p.src}
+                            alt={hidden ? "" : p.name}
+                            draggable={false}
+                            className={`w-auto select-none mix-blend-multiply ${p.cls}`}
+                        />
                     </li>
                 )),
             )}
@@ -70,7 +49,11 @@ function LogoSet({ hidden = false }: { hidden?: boolean }) {
 
 export function Partners() {
     return (
-        <section id="partners" aria-labelledby="partners-heading" className="overflow-hidden bg-white py-20 md:py-32">
+        <section
+            id="partners"
+            aria-labelledby="partners-heading"
+            className="overflow-hidden bg-page py-20 md:py-32"
+        >
             <Container>
                 <Reveal y={24}>
                     <h2
@@ -86,7 +69,7 @@ export function Partners() {
 
             <Reveal delay={0.15} y={16}>
                 <div
-                    className="partners mt-14 flex justify-center overflow-hidden md:mt-20"
+                    className="partners mt-14 flex justify-center overflow-hidden md:mt-20 dark:rounded-[36px] dark:bg-white dark:py-3"
                     style={{
                         maskImage:
                             "linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)",

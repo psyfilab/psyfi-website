@@ -21,7 +21,12 @@ const card: Variants = {
         y: Math.abs(i - mid) * 16,
         rotate: (i - mid) * 9,
         scale: 1,
-        transition: { type: "spring", stiffness: 120, damping: 16, delay: 0.1 + i * 0.08 },
+        transition: {
+            type: "spring",
+            stiffness: 120,
+            damping: 16,
+            delay: 0.1 + i * 0.08,
+        },
     }),
     spread: (i: number) => ({
         x: `${(i - mid) * 48}%`,
@@ -37,7 +42,10 @@ export function BlogPreview() {
     if (!latest) return null;
 
     return (
-        <section aria-labelledby="blog-preview-heading" className="overflow-hidden bg-warm py-20 md:py-28">
+        <section
+            aria-labelledby="blog-preview-heading"
+            className="overflow-hidden bg-warm py-20 md:py-28"
+        >
             <Container>
                 <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
                     <Reveal>
@@ -50,8 +58,8 @@ export function BlogPreview() {
                             <span className="text-coral">One swipe at a time.</span>
                         </h2>
                         <p className="mt-6 max-w-[460px] text-[18px] leading-8 text-muted">
-                            Story-style deep dives into the psychology behind products people love. Swipe
-                            through one in a minute, or read the full breakdown.
+                            Story-style deep dives into the psychology behind products people
+                            love. Swipe through one in a minute, or read the full breakdown.
                         </p>
 
                         <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center [&>a]:w-full sm:[&>a]:w-auto">
@@ -62,7 +70,7 @@ export function BlogPreview() {
 
                         <Link
                             href={`/blog/${latest.slug}`}
-                            className="group mt-8 inline-flex max-w-[460px] items-center gap-3 rounded-2xl border border-line bg-white py-3 pl-3 pr-5 transition hover:-translate-y-0.5 hover:border-plum hover:shadow-[0_18px_36px_-22px_rgba(50,18,74,0.5)]"
+                            className="group mt-8 inline-flex max-w-[460px] items-center gap-3 rounded-2xl border border-line bg-card py-3 pl-3 pr-5 transition hover:-translate-y-0.5 hover:border-plum hover:shadow-[0_18px_36px_-22px_rgba(50,18,74,0.5)]"
                         >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
@@ -112,7 +120,7 @@ export function BlogPreview() {
                                 <Link
                                     href={`/blog/${post.slug}`}
                                     aria-label={`${post.title}: read the story`}
-                                    className="group relative block overflow-hidden rounded-2xl border border-line bg-white shadow-[0_30px_60px_-28px_rgba(26,11,42,0.6)]"
+                                    className="group relative block overflow-hidden rounded-2xl border border-line bg-card shadow-[0_30px_60px_-28px_rgba(26,11,42,0.6)]"
                                 >
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img
@@ -132,7 +140,7 @@ export function BlogPreview() {
 
                         <span
                             aria-hidden
-                            className="pointer-events-none absolute right-[2%] top-[2%] z-20 rotate-6 rounded-full bg-coral px-4 py-2 text-[13px] font-bold text-plum shadow-[0_10px_24px_-10px_rgba(238,120,103,0.8)]"
+                            className="pointer-events-none absolute right-[2%] top-[2%] z-20 rotate-6 rounded-full bg-coral px-4 py-2 text-[13px] font-bold text-brand shadow-[0_10px_24px_-10px_rgba(238,120,103,0.8)]"
                         >
                             Swipe-able ↔
                         </span>

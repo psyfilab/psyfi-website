@@ -62,7 +62,12 @@ const HEAT = [
   { row: "Defaults", cells: [1, 2, 3, 3, 1] },
   { row: "Framing", cells: [0, 1, 2, 3, 3] },
 ];
-const HEAT_COLOR = ["#fbe3de", "#f8cdc5", "#f29a8b", "#ee7867"];
+const HEAT_COLOR = [
+  "var(--heat-0)",
+  "var(--heat-1)",
+  "var(--heat-2)",
+  "var(--heat-3)",
+];
 
 /** Heading block above the sector view. Fintech tells the "same profile" story; Healthtech keeps the dashboard. */
 const COPY: Record<Sector, { eyebrow: string; title: string; body: string }> = {
@@ -161,7 +166,7 @@ export function Product() {
           id="markets"
           role="tablist"
           aria-label="Sector"
-          className="flex scroll-mt-24 self-start rounded-xl bg-[#efebf4] p-1 md:self-auto"
+          className="flex scroll-mt-24 self-start rounded-xl bg-panel p-1 md:self-auto"
         >
           {(Object.keys(SECTORS) as Sector[]).map((name) => {
             const active = name === sector;
@@ -179,7 +184,7 @@ export function Product() {
                 {active && (
                   <motion.span
                     layoutId="sector-pill"
-                    className="absolute inset-0 rounded-lg bg-white shadow-[0_1px_3px_rgba(50,18,74,0.12)]"
+                    className="absolute inset-0 rounded-lg bg-card shadow-[0_1px_3px_rgba(50,18,74,0.12)]"
                     transition={{
                       type: "spring",
                       stiffness: 420,
@@ -206,16 +211,16 @@ export function Product() {
             {head}
             <div ref={dashRef} className="mt-14">
               <Reveal y={36} scale={0.98}>
-                <div className="rounded-[28px] border border-line bg-[#f1eef6] px-2.5 pb-2.5">
+                <div className="rounded-[28px] border border-line bg-frame px-2.5 pb-2.5">
                   <div className="flex h-[45px] items-center gap-2 px-2.5">
-                    <span className="size-[11px] rounded-full bg-[#d3cedb]" />
-                    <span className="size-[11px] rounded-full bg-[#d3cedb]" />
-                    <span className="size-[11px] rounded-full bg-[#d3cedb]" />
+                    <span className="size-[11px] rounded-full bg-dot" />
+                    <span className="size-[11px] rounded-full bg-dot" />
+                    <span className="size-[11px] rounded-full bg-dot" />
                   </div>
 
-                  <div className="flex min-h-[354px] overflow-hidden rounded-[22px] border border-line bg-white">
+                  <div className="flex min-h-[354px] overflow-hidden rounded-[22px] border border-line bg-card">
                     {/* Sidebar */}
-                    <aside className="hidden w-[188px] shrink-0 bg-deep px-[17px] pt-5 md:block">
+                    <aside className="hidden w-[188px] shrink-0 bg-[#1a0a25] px-[17px] pt-5 md:block">
                       <Logo className="h-[22px] w-auto" onDark />
                       <ul className="mt-7 flex flex-col gap-[7px]">
                         {SIDEBAR.map(({ label, icon }, i) => (
@@ -308,7 +313,7 @@ export function Product() {
                       <ul className="mt-3 flex flex-col gap-[5px]">
                         {HEAT.map(({ row, cells }, ri) => (
                           <li key={row} className="flex items-center">
-                            <span className="w-[92px] text-[12.5px] text-[#4a3f5c]">
+                            <span className="w-[92px] text-[12.5px] text-fact">
                               {row}
                             </span>
                             <span className="flex gap-1">

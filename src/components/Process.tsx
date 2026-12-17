@@ -36,11 +36,10 @@ function ConnectTitle({ trigger }: { trigger: number }) {
                     aria-hidden
                     className="inline-block"
                     variants={{
-                        apart: { x: (i - 3) * 22, opacity: 0, color: "#ee7867" },
+                        apart: { x: (i - 3) * 22, opacity: 0 },
                         together: {
                             x: 0,
                             opacity: 1,
-                            color: "#ffffff",
                             transition: {
                                 duration: 0.9,
                                 ease,
@@ -66,32 +65,25 @@ function MeasureTitle() {
             {word.split("").map((ch, i) => {
                 const f = 0.02 + i * 0.075;
                 return (
-                    <motion.span
-                        key={i}
-                        aria-hidden
-                        className="inline-block"
-                        animate={
-                            reduce
-                                ? undefined
-                                : {
-                                    color: [
-                                        "#ffffff",
-                                        "#ffffff",
-                                        "#ee7867",
-                                        "#ffffff",
-                                        "#ffffff",
-                                    ],
-                                }
-                        }
-                        transition={{
-                            duration: D,
-                            repeat: Infinity,
-                            ease: "linear",
-                            times: [0, f, f + 0.05, f + 0.2, 1],
-                        }}
-                    >
+                    <span key={i} aria-hidden className="relative inline-block">
                         {ch}
-                    </motion.span>
+                        {/* coral copy of the letter that fades in while the scan line passes */}
+                        {!reduce && (
+                            <motion.span
+                                className="absolute inset-0 text-coral dark:text-[#b83d28]"
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: [0, 0, 1, 0, 0] }}
+                                transition={{
+                                    duration: D,
+                                    repeat: Infinity,
+                                    ease: "linear",
+                                    times: [0, f, f + 0.05, f + 0.2, 1],
+                                }}
+                            >
+                                {ch}
+                            </motion.span>
+                        )}
+                    </span>
                 );
             })}
             {!reduce && (
@@ -134,7 +126,7 @@ function TestTitle() {
                 <AnimatePresence mode="wait" initial={false}>
                     <motion.span
                         key={b ? "b" : "a"}
-                        className={`inline-block ${b ? "italic text-coral" : "text-white"}`}
+                        className={`inline-block ${b ? "italic text-coral dark:text-[#b83d28]" : "text-onplum"}`}
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
@@ -146,7 +138,7 @@ function TestTitle() {
             </span>
             <span
                 aria-hidden
-                className="mt-1 inline-flex size-5 items-center justify-center rounded-md border border-white/30 font-mono text-[11px] font-bold leading-none text-white/80"
+                className="mt-1 inline-flex size-5 items-center justify-center rounded-md border border-onplum/30 font-mono text-[11px] font-bold leading-none text-onplum/80"
             >
                 {b ? "B" : "A"}
             </span>
@@ -164,21 +156,8 @@ function LearnTitle() {
                 <motion.span
                     key={i}
                     aria-hidden
-                    className="inline-block"
-                    animate={
-                        reduce
-                            ? undefined
-                            : {
-                                y: [0, 0, -(4 + i * 3), 0, 0],
-                                color: [
-                                    "#ffffff",
-                                    "#ffffff",
-                                    "#ee7867",
-                                    "#ffffff",
-                                    "#ffffff",
-                                ],
-                            }
-                    }
+                    className="relative inline-block"
+                    animate={reduce ? undefined : { y: [0, 0, -(4 + i * 3), 0, 0] }}
                     transition={{
                         duration: 3.4,
                         repeat: Infinity,
@@ -187,6 +166,21 @@ function LearnTitle() {
                     }}
                 >
                     {ch}
+                    {!reduce && (
+                        <motion.span
+                            className="absolute inset-0 text-coral dark:text-[#b83d28]"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: [0, 0, 1, 0, 0] }}
+                            transition={{
+                                duration: 3.4,
+                                repeat: Infinity,
+                                ease: "easeInOut",
+                                times: [0, 0.04 + i * 0.1, 0.12 + i * 0.1, 0.22 + i * 0.1, 1],
+                            }}
+                        >
+                            {ch}
+                        </motion.span>
+                    )}
                 </motion.span>
             ))}
         </span>
@@ -197,7 +191,7 @@ function LearnTitle() {
 /*  Moving shapes (all drawn in a 200 x 200 box)                       */
 /* ------------------------------------------------------------------ */
 
-const svgCls = "block size-full overflow-visible";
+const svgCls = "block size-full overflow-visible text-onplum";
 
 /** CONNECT: four sources send signals into one hub. */
 function ConnectShape() {
@@ -224,7 +218,7 @@ function ConnectShape() {
                     cy="100"
                     r="86"
                     fill="none"
-                    stroke="#fff"
+                    stroke="currentColor"
                     strokeOpacity="0.16"
                     strokeDasharray="2 7"
                 />
@@ -247,13 +241,13 @@ function ConnectShape() {
                         y1={n.y}
                         x2="100"
                         y2="100"
-                        stroke="#fff"
+                        stroke="currentColor"
                         strokeOpacity="0.28"
                         strokeWidth="1.5"
                     />
                     {/* signal travelling into the hub */}
                     {!reduce && (
-                        <circle r="3.6" fill="#fff">
+                        <circle r="3.6" fill="currentColor">
                             <animateMotion
                                 dur="2.6s"
                                 begin={`${i * 0.65}s`}
@@ -277,12 +271,12 @@ function ConnectShape() {
                         cx={n.x}
                         cy={n.y}
                         r="9"
-                        fill="#2a1540"
-                        stroke="#fff"
+                        style={{ fill: "var(--c-node)" }}
+                        stroke="currentColor"
                         strokeOpacity="0.7"
                         strokeWidth="1.5"
                     />
-                    <circle cx={n.x} cy={n.y} r="3.2" fill="#fff" />
+                    <circle cx={n.x} cy={n.y} r="3.2" fill="currentColor" />
                 </g>
             ))}
 
@@ -337,7 +331,7 @@ function MeasureShape() {
             <path
                 d="M34 98 A66 66 0 0 1 166 98"
                 fill="none"
-                stroke="#fff"
+                stroke="currentColor"
                 strokeOpacity="0.16"
                 strokeWidth="9"
                 strokeLinecap="round"
@@ -365,7 +359,7 @@ function MeasureShape() {
                 )}
             </path>
             {/* ticks */}
-            <g stroke="#fff" strokeOpacity="0.4" strokeWidth="1.5">
+            <g stroke="currentColor" strokeOpacity="0.4" strokeWidth="1.5">
                 {[-72, -36, 0, 36, 72].map((a) => (
                     <line
                         key={a}
@@ -384,7 +378,7 @@ function MeasureShape() {
                     y1="98"
                     x2="100"
                     y2="48"
-                    stroke="#fff"
+                    stroke="currentColor"
                     strokeWidth="3"
                     strokeLinecap="round"
                 />
@@ -401,7 +395,7 @@ function MeasureShape() {
                     />
                 )}
             </g>
-            <circle cx="100" cy="98" r="6.5" fill="#fff" />
+            <circle cx="100" cy="98" r="6.5" fill="currentColor" />
             <circle cx="100" cy="98" r="2.6" fill="#b8456a" />
 
             {/* group bars */}
@@ -410,7 +404,7 @@ function MeasureShape() {
                 y1={base}
                 x2="174"
                 y2={base}
-                stroke="#fff"
+                stroke="currentColor"
                 strokeOpacity="0.25"
             />
             {bars.map((b) => (
@@ -419,7 +413,7 @@ function MeasureShape() {
                     x={b.x}
                     width="12"
                     rx="3"
-                    fill={b.coral ? "#ee7867" : "#fff"}
+                    fill={b.coral ? "#ee7867" : "currentColor"}
                     fillOpacity={b.coral ? 1 : 0.78}
                     y={base - b.h[0]}
                     height={b.h[0]}
@@ -477,7 +471,7 @@ function TestShape() {
                     const toB = i % 2 === 1;
                     const tx = toB ? 144 : 56;
                     return (
-                        <circle key={i} r="3" fill="#fff">
+                        <circle key={i} r="3" fill="currentColor">
                             <animateMotion
                                 dur="1.6s"
                                 begin={`${i * 0.4}s`}
@@ -509,16 +503,16 @@ function TestShape() {
                             width="74"
                             height="112"
                             rx="12"
-                            fill="#fff"
+                            fill="currentColor"
                             fillOpacity="0.07"
-                            stroke="#fff"
+                            stroke="currentColor"
                             strokeOpacity="0.38"
                             strokeWidth="1.5"
                         />
                         <text
                             x={p.x + 10}
                             y="66"
-                            fill="#fff"
+                            fill="currentColor"
                             fillOpacity="0.8"
                             fontSize="11"
                             fontWeight="700"
@@ -534,7 +528,7 @@ function TestShape() {
                                 width={k === 0 ? 54 : 38}
                                 height="5"
                                 rx="2.5"
-                                fill="#fff"
+                                fill="currentColor"
                                 fillOpacity="0.3"
                             />
                         ))}
@@ -545,7 +539,7 @@ function TestShape() {
                             width={isB ? 54 : 30}
                             height="20"
                             rx="6"
-                            fill={isB ? "#ee7867" : "#fff"}
+                            fill={isB ? "#ee7867" : "currentColor"}
                             fillOpacity={isB ? 1 : 0.5}
                         >
                             {isB && !reduce && (
@@ -598,7 +592,7 @@ function TestShape() {
                 width="164"
                 height="6"
                 rx="3"
-                fill="#fff"
+                fill="currentColor"
                 fillOpacity="0.14"
             />
             <rect
@@ -643,7 +637,7 @@ function LearnShape() {
                     width="32"
                     height={186 - (y + 8)}
                     rx="6"
-                    fill="#fff"
+                    fill="currentColor"
                     fillOpacity={reduce ? 0.2 : 0.06}
                 >
                     {!reduce && (
@@ -662,7 +656,7 @@ function LearnShape() {
                 y1="186"
                 x2="190"
                 y2="186"
-                stroke="#fff"
+                stroke="currentColor"
                 strokeOpacity="0.25"
             />
 
@@ -695,8 +689,8 @@ function LearnShape() {
                         cx={x}
                         cy={y}
                         r="6"
-                        fill="#2a1540"
-                        stroke="#fff"
+                        style={{ fill: "var(--c-node)" }}
+                        stroke="currentColor"
                         strokeWidth="2"
                         opacity={reduce ? 1 : 0.35}
                     >
@@ -723,7 +717,7 @@ function LearnShape() {
 
                 {/* the leading spark */}
                 {!reduce ? (
-                    <circle r="6" fill="#fff">
+                    <circle r="6" fill="currentColor">
                         <animateMotion
                             dur={D}
                             repeatCount="indefinite"
@@ -741,7 +735,7 @@ function LearnShape() {
                         />
                     </circle>
                 ) : (
-                    <circle cx="186" cy="36" r="6" fill="#fff" />
+                    <circle cx="186" cy="36" r="6" fill="currentColor" />
                 )}
 
                 {!reduce && (
@@ -762,7 +756,7 @@ function LearnShape() {
 /*  Cards                                                              */
 /* ------------------------------------------------------------------ */
 
-const hi = "font-semibold text-coral";
+const hi = "font-semibold text-coral dark:text-[#b83d28]";
 
 type Step = {
     n: string;
@@ -846,7 +840,7 @@ function StepCard({ step, index }: { step: Step; index: number }) {
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.75, ease, delay: (index % 2) * 0.12 }}
             onMouseEnter={() => setHoverTick((t) => t + 1)}
-            className={`group relative flex flex-col overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-b from-plum to-deep p-6 shadow-[0_30px_60px_-32px_rgba(26,10,37,0.8)] transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1.5 hover:border-coral/40 hover:shadow-[0_40px_70px_-30px_rgba(238,120,103,0.35)] md:p-7 ${step.offset}`}
+            className={`group relative flex flex-col overflow-hidden rounded-[28px] border border-onplum/10 bg-gradient-to-b from-plum to-deep p-6 shadow-[0_30px_60px_-32px_rgba(26,10,37,0.8)] transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1.5 hover:border-coral/40 hover:shadow-[0_40px_70px_-30px_rgba(238,120,103,0.35)] md:p-7 ${step.offset}`}
         >
             {/* corner glow */}
             <span
@@ -854,11 +848,11 @@ function StepCard({ step, index }: { step: Step; index: number }) {
                 className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-coral/20 opacity-60 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
             />
 
-            <p className="relative font-mono text-[12px] font-bold tracking-[0.14em] text-white/50">
-                STEP <span className="text-coral">{step.n}</span>
+            <p className="relative font-mono text-[12px] font-bold tracking-[0.14em] text-onplum/50">
+                STEP <span className="text-coral dark:text-[#b83d28]">{step.n}</span>
             </p>
 
-            <h3 className="relative mt-4 text-[clamp(2rem,3vw,2.5rem)] font-bold uppercase leading-none tracking-[-0.02em] text-white [font-family:var(--font-heading)] xl:text-[clamp(1.75rem,2.5vw,2.25rem)]">
+            <h3 className="relative mt-4 text-[clamp(2rem,3vw,2.5rem)] font-bold uppercase leading-none tracking-[-0.02em] text-onplum [font-family:var(--font-heading)] xl:text-[clamp(1.75rem,2.5vw,2.25rem)]">
                 {step.title(hoverTick)}
             </h3>
 
@@ -866,7 +860,7 @@ function StepCard({ step, index }: { step: Step; index: number }) {
                 {step.shape}
             </div>
 
-            <p className="relative text-[15.5px] leading-[1.65] text-white/80">
+            <p className="relative text-[15.5px] leading-[1.65] text-onplum/80">
                 {step.body}
             </p>
 
@@ -874,7 +868,7 @@ function StepCard({ step, index }: { step: Step; index: number }) {
                 <button
                     type="button"
                     onClick={open}
-                    className="relative mt-5 inline-flex w-fit items-center gap-2 rounded-full border border-coral/50 bg-coral/10 px-4 py-2 font-mono text-[11.5px] font-bold uppercase tracking-[0.12em] text-coral transition-colors hover:border-coral hover:bg-coral hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
+                    className="relative mt-5 inline-flex w-fit items-center gap-2 rounded-full border border-coral/50 bg-coral/10 px-4 py-2 font-mono text-[11.5px] font-bold uppercase tracking-[0.12em] text-coral transition-colors dark:border-[#b83d28]/50 dark:text-[#b83d28] hover:border-coral hover:bg-coral hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
                 >
                     {step.cta}
                     <span aria-hidden>&rarr;</span>
@@ -917,7 +911,7 @@ function Rail() {
 
     return (
         <div ref={ref} aria-hidden className="relative mt-16 hidden h-9 xl:block">
-            <div className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-[#e8e0f0]" />
+            <div className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-line" />
             <motion.div
                 initial={false}
                 animate={{ scaleX: fill }}
@@ -930,21 +924,32 @@ function Rail() {
                     <motion.span
                         key={s.n}
                         initial={false}
-                        animate={{
-                            backgroundColor: on ? "#ee7867" : "#ffffff",
-                            borderColor: on ? "#ee7867" : "#d9cde6",
-                            color: on ? "#ffffff" : "#7a5c8f",
-                            scale: step === i ? [1, 1.28, 1] : 1,
-                        }}
+                        animate={{ scale: step === i ? [1, 1.28, 1] : 1 }}
                         transition={{
                             duration: 0.5,
                             ease,
                             delay: on && step === i ? 0.9 : 0,
                         }}
                         style={{ left: `${RAIL_AT[i] * 100}%` }}
-                        className="absolute top-1/2 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 font-mono text-[11px] font-bold"
+                        className="absolute top-1/2 size-9 -translate-x-1/2 -translate-y-1/2"
                     >
-                        {s.n}
+                        {/* resting dot */}
+                        <span className="absolute inset-0 flex items-center justify-center rounded-full border-2 border-edge bg-card font-mono text-[11px] font-bold text-cust">
+                            {s.n}
+                        </span>
+                        {/* coral dot that fades in when this step lights up */}
+                        <motion.span
+                            initial={false}
+                            animate={{ opacity: on ? 1 : 0 }}
+                            transition={{
+                                duration: 0.5,
+                                ease,
+                                delay: on && step === i ? 0.9 : 0,
+                            }}
+                            className="absolute inset-0 flex items-center justify-center rounded-full border-2 border-coral bg-coral font-mono text-[11px] font-bold text-white"
+                        >
+                            {s.n}
+                        </motion.span>
                     </motion.span>
                 );
             })}
@@ -961,7 +966,7 @@ export function Process() {
         <section
             id="process"
             aria-labelledby="process-heading"
-            className="bg-white pb-24 pt-20 md:pt-28 lg:pb-40"
+            className="bg-page pb-24 pt-20 md:pt-28 lg:pb-40"
         >
             <Container>
                 <Reveal y={16}>

@@ -116,12 +116,12 @@ export function SameProfile({ header }: { header: ReactNode }) {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: "-60px" }}
                         transition={{ duration: 0.55, ease, delay: (n - 1) * 0.12 }}
-                        className="rounded-2xl border border-line bg-white p-4"
+                        className="rounded-2xl border border-line bg-card p-4"
                     >
                         <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-plum">
                             Customer {n}
                         </p>
-                        <ul className="mt-3 flex flex-col gap-2 text-[13.5px] text-[#3b2d4d]">
+                        <ul className="mt-3 flex flex-col gap-2 text-[13.5px] text-fact">
                             {CUSTOMER_FACTS.map((fact) => (
                                 <li key={fact}>
                                     {fact}: <strong className="font-bold text-ink">same</strong>
@@ -138,7 +138,7 @@ export function SameProfile({ header }: { header: ReactNode }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.6, ease, delay: 0.1 }}
-                className="flex min-w-0 flex-col gap-2 rounded-[20px] bg-[#efebf4] p-4 sm:p-6"
+                className="flex min-w-0 flex-col gap-2 rounded-[20px] bg-panel p-4 sm:p-6"
             >
                 <div className="flex justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-plum">
                     <span>One journey</span>
@@ -178,8 +178,7 @@ export function SameProfile({ header }: { header: ReactNode }) {
                         </text>
                     </g>
                     <g
-                        className="font-mono text-[15px] sm:text-[10px]"
-                        fill="#7A5C8F"
+                        className="fill-cust font-mono text-[15px] sm:text-[10px]"
                         letterSpacing={1.2}
                     >
                         <text x={60} y={96}>
@@ -191,11 +190,11 @@ export function SameProfile({ header }: { header: ReactNode }) {
                     </g>
 
                     {/* empty track */}
-                    <g stroke="#D3C6DF" strokeWidth={2}>
+                    <g className="stroke-track" strokeWidth={2}>
                         <line x1={60} y1={120} x2={620} y2={120} />
                         <line x1={60} y1={220} x2={620} y2={220} />
                     </g>
-                    <g fill="#EFEBF4" stroke="#CDBFD9" strokeWidth={2}>
+                    <g className="fill-panel stroke-trackedge" strokeWidth={2}>
                         {[60, 240, 420, 620].flatMap((x) => [
                             <circle key={`a${x}`} cx={x} cy={120} r={7} />,
                             <circle key={`b${x}`} cx={x} cy={220} r={7} />,

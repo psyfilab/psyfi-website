@@ -7,6 +7,7 @@ import { Container } from "./Container";
 import { Logo } from "./Logo";
 import { Button } from "./Button";
 import { MobileMenu } from "./MobileMenu";
+import { ThemeToggle } from "./ThemeToggle";
 import { SiteLink } from "./SiteLink";
 import { normalizePath } from "@/lib/routes";
 
@@ -27,17 +28,23 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur-md transition-shadow duration-300 ${scrolled ? "shadow-[0_10px_30px_-20px_rgba(26,11,42,0.35)]" : ""
+      className={`sticky top-0 z-50 border-b border-line bg-page/90 backdrop-blur-md transition-shadow duration-300 ${scrolled ? "shadow-[0_10px_30px_-20px_rgba(26,11,42,0.35)]" : ""
         }`}
     >
       <Container className="grid h-[72px] grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr]">
-        <SiteLink href="/" aria-label="PsyFi home" className="justify-self-start">
+        <SiteLink
+          href="/"
+          aria-label="PsyFi home"
+          className="justify-self-start"
+        >
           <Logo className="h-7 w-auto" />
         </SiteLink>
 
         <nav className="hidden items-center gap-8 md:flex">
           {NAV.map(({ label, href }) => {
-            const active = pathname === href || (href === "/blog" && pathname.startsWith("/blog/"));
+            const active =
+              pathname === href ||
+              (href === "/blog" && pathname.startsWith("/blog/"));
             return (
               <SiteLink
                 key={label}
@@ -57,6 +64,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2 justify-self-end">
+          <ThemeToggle />
           <Button opensDiagnostic variant="dark">
             Book a diagnostic
           </Button>

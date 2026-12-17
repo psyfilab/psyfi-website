@@ -52,7 +52,7 @@ export function ContactWidget() {
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                 exit={{ opacity: 0, y: 10, scale: 0.97 }}
                                 transition={{ duration: 0.2 }}
-                                className="w-[min(300px,calc(100vw-2rem))] rounded-2xl border border-line bg-white p-5 shadow-[0_20px_50px_-12px_rgba(50,18,74,0.3)]"
+                                className="w-[min(300px,calc(100vw-2rem))] rounded-2xl border border-line bg-card p-5 shadow-[0_20px_50px_-12px_rgba(50,18,74,0.3)]"
                             >
                                 <div className="flex items-start justify-between gap-3">
                                     <p className="text-[15px] font-semibold text-ink">
@@ -100,7 +100,7 @@ export function ContactWidget() {
                     {!open && (
                         <button
                             onClick={() => setOpen(true)}
-                            className="group flex items-center gap-2.5 rounded-full bg-plum px-5 py-3 text-[14px] font-medium text-white shadow-[0_12px_30px_-8px_rgba(50,18,74,0.5)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-8px_rgba(50,18,74,0.6)]"
+                            className="group flex items-center gap-2.5 rounded-full bg-plum px-5 py-3 text-[14px] font-medium text-onplum shadow-[0_12px_30px_-8px_rgba(50,18,74,0.5)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-8px_rgba(50,18,74,0.6)]"
                         >
                             <span className="relative flex h-2 w-2">
                                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-coral opacity-75 motion-reduce:animate-none" />
