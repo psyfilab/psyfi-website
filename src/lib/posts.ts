@@ -94,8 +94,130 @@ const nikeDir = "/blog/nike";
 const costcoDir = "/blog/costco";
 const ferrariDir = "/blog/ferrari";
 const clippyDir = "/blog/clippy";
+const cpepsiDir = "/blog/cpepsi";
 
 const RAW_POSTS: Post[] = [
+  {
+    slug: "crystal-pepsi",
+    kind: "Deep dive",
+    number: "18",
+    title: "Crystal Pepsi",
+    seoTitle: "Crystal Pepsi: why a drink that doesn't look like cola fails",
+    headline:
+      "Crystal Pepsi didn't fail because people hated the taste. It failed because the drink didn't look like what it was.",
+    summary:
+      "A clear cola launched in 1992 and was gone by late 1993. Why a look that doesn't match the label costs a launch, even with $40 million behind it.",
+    readMinutes: 3,
+    tags: [
+      "BehaviouralScience",
+      "ConsumerPsychology",
+      "ProductLaunch",
+      "Branding",
+      "Marketing",
+    ],
+    linkedinUrl: "https://www.linkedin.com/company/psyfilab/posts/",
+    cover: `${cpepsiDir}/cp1.jpeg`,
+    images: Array.from({ length: 9 }, (_, i) => `${cpepsiDir}/cp${i + 1}.jpeg`),
+    heavy: true,
+    slides: [
+      {
+        kind: "cover",
+        number: "18",
+        title: ["Crystal", "Pepsi"],
+        years: "1992 — 1993",
+        yearsAt: "above",
+        hook: "What happens when a drink doesn't look like what it is?",
+      },
+      {
+        kind: "timeline",
+        label: "What actually happened",
+        rows: [
+          { big: "1992", text: "Clear, caffeine-free cola goes nationwide.", tone: "ink" },
+          { big: "1993", text: "Production stops by late 1993.", tone: "coral" },
+          { big: "2016", text: "Returns for a limited run, after fan demand.", tone: "torn" },
+        ],
+        note: "clear look. unclear message.",
+        lead: "Coke helped it fail on purpose.",
+        text: "Its marketing chief later said Tab Clear was meant to confuse shoppers and sink both clear colas.",
+      },
+      {
+        kind: "reveal",
+        before: {
+          note: "what it seemed to offer",
+          text: "Want a *clearer* {{alternative?}}",
+        },
+        after: {
+          note: "what it was really asking",
+          text: "Will you *sip* a cola that ((isn't brown?))",
+          aside: "(that's a mismatch, not a makeover)",
+        },
+        prompt: "Tap to see what it was really asking",
+      },
+      {
+        kind: "stack",
+        label: "You already knew these",
+        lines: [
+          "{{See brown.}}",
+          "Expect cola.",
+          "{{Take a sip.}}",
+          "~~Clear cola?~~",
+        ],
+        note: "...since when?",
+        lead: "Colour sets expectations.",
+        text: "People read a drink's colour before they taste it. When the colour and the name disagree, it feels off.",
+      },
+      {
+        kind: "question",
+        n: 1,
+        q: "Did the look match the label?",
+        headline: "Looks make promises.",
+        body: "The bottle said Pepsi. The liquid didn't look like cola. Shoppers got two signals that didn't agree. That's **expectation mismatch**.",
+      },
+      {
+        kind: "question",
+        n: 2,
+        q: "Did clear mean healthy?",
+        headline: "Clear ≠ better for you.",
+        body: "Clear products of the early '90s were meant to signal purity. Crystal Pepsi was caffeine-free, but it wasn't a diet drink. That's the **health halo**.",
+      },
+      {
+        kind: "question",
+        n: 3,
+        q: "Did a rival muddy the message?",
+        headline: "Clear ≠ diet.",
+        body: "Coke launched Tab Clear, a diet cola, and its marketing chief later said the aim was to make shoppers think Crystal Pepsi was diet too. That's **categorisation**.",
+        note: "stocked side by side",
+      },
+      {
+        kind: "question",
+        n: 4,
+        q: "What did the hype actually buy?",
+        headline: "Trial ≠ loyalty.",
+        body: "A $40 million campaign and a Super Bowl ad helped win about 1% of US soft drink sales in year one. Then it faded. That's the **novelty effect**.",
+        note: "often: curious, not committed",
+      },
+      {
+        kind: "takeaway",
+        dark: true,
+        lines: [
+          "Different isn't automatically [[better.]]",
+          "It has to feel like a *match*, not a [[mismatch.]]",
+        ],
+        note: "(save this before your next launch)",
+      },
+    ],
+    article: [
+      "Crystal Pepsi didn't fail because people hated the taste. It failed because the drink didn't look like what it was.",
+      "In 1992, Pepsi took a clear, caffeine-free cola nationwide. By late 1993, production had stopped. In 2016, it came back for a limited run after fan demand.",
+      "We read a drink's colour before we taste it. See brown, expect cola. When the colour and the name disagree, something feels off before the first sip.",
+      "The bottle said Pepsi. The liquid didn't look like cola. Shoppers got two signals that didn't agree.",
+      "Clear also seemed to promise something it didn't deliver. Clear products of the early '90s were meant to signal purity. Crystal Pepsi was caffeine-free, but it wasn't a diet drink.",
+      "Then a rival muddied it further. Coke launched Tab Clear, a diet cola, and its marketing chief later said the aim was to make shoppers think Crystal Pepsi was diet too, and sink both clear colas.",
+      "The hype bought curiosity, not loyalty. A $40 million campaign and a Super Bowl ad helped win about 1% of US soft drink sales in year one. Then it faded.",
+      "Clear look. Unclear message.",
+      "The takeaway for anyone planning a launch: different isn't automatically better. It has to feel like a match, not a mismatch.",
+    ],
+  },
   {
     slug: "clippy",
     kind: "Deep dive",
@@ -965,7 +1087,7 @@ const RAW_POSTS: Post[] = [
 ];
 
 /** Posts whose slides are cream (light) apart from the dark takeaway. */
-const LIGHT_POSTS = ["clippy", "costco-hot-dog", "nike-fuelband"];
+const LIGHT_POSTS = ["crystal-pepsi", "clippy", "costco-hot-dog", "nike-fuelband"];
 
 export const POSTS: Post[] = RAW_POSTS.map((p) =>
   LIGHT_POSTS.includes(p.slug)
