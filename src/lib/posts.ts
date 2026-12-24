@@ -95,8 +95,130 @@ const costcoDir = "/blog/costco";
 const ferrariDir = "/blog/ferrari";
 const clippyDir = "/blog/clippy";
 const cpepsiDir = "/blog/cpepsi";
+const spotifyDir = "/blog/spotify";
 
 const RAW_POSTS: Post[] = [
+  {
+    slug: "spotify-wrapped",
+    kind: "Deep dive",
+    number: "19",
+    title: "Spotify Wrapped",
+    seoTitle: "Spotify Wrapped: when your data feels like your identity",
+    headline:
+      "Spotify Wrapped doesn't spread because people love statistics. It spreads because the stats feel like a picture of who you are.",
+    summary:
+      "From a 2016 recap to 200 million users in a day. Why data feels shareable when it works as a mirror, not a report.",
+    readMinutes: 3,
+    tags: [
+      "BehaviouralScience",
+      "ConsumerPsychology",
+      "ProductStrategy",
+      "GrowthMarketing",
+      "Branding",
+    ],
+    linkedinUrl: "https://www.linkedin.com/company/psyfilab/posts/",
+    cover: `${spotifyDir}/s1.jpeg`,
+    images: Array.from({ length: 9 }, (_, i) => `${spotifyDir}/s${i + 1}.jpeg`),
+    heavy: true,
+    slides: [
+      {
+        kind: "cover",
+        dark: true,
+        number: "19",
+        title: ["Spotify", "Wrapped"],
+        years: "2016 — now",
+        yearsAt: "above",
+        hook: "What happens when your data becomes your identity?",
+      },
+      {
+        kind: "timeline",
+        dark: true,
+        label: "What actually happened",
+        rows: [
+          { big: "2016", text: "Spotify launches Wrapped, a personal recap of your year.", tone: "ink" },
+          { big: "2022", text: "Over 156 million users open theirs.", tone: "coral" },
+          { big: "2025", text: "200 million users engage in the first 24 hours.", tone: "torn" },
+        ],
+        note: "your data. their billboard.",
+        lead: "Spotify frames it as identity.",
+        text: "A senior marketing exec called Wrapped its yearly spotlight on how people see themselves.",
+      },
+      {
+        kind: "reveal",
+        dark: true,
+        before: { note: "what it seemed to offer", text: "Want a *yearly* {{recap?}}" },
+        after: {
+          note: "what it was really asking",
+          text: "Will you *show* us ((who you are?))",
+          aside: "(that's a mirror, not a recap)",
+        },
+        prompt: "Tap to see what it was really asking",
+      },
+      {
+        kind: "stack",
+        dark: true,
+        label: "You already knew these",
+        lines: ["{{Press play.}}", "Skip a few.", "{{Hit repeat.}}", "~~Post it?~~"],
+        note: "...who's watching?",
+        lead: "Listening is private.",
+        text: "Most of what you play never leaves your headphones. Wrapped turns it into something you can show.",
+      },
+      {
+        kind: "question",
+        dark: true,
+        n: 1,
+        q: "Does it show who you are?",
+        headline: "Your stats feel like you.",
+        body: "Wrapped turns plays into a picture of you. People like understanding themselves, and a list of top songs feels like a mirror. That's **self-concept**.",
+      },
+      {
+        kind: "question",
+        dark: true,
+        n: 2,
+        q: "Does it make you feel special?",
+        headline: "Different ≠ alone.",
+        body: "It says you listen to an artist more than most people, in a format millions of others share. People want to stand out and belong at once. That's **optimal distinctiveness**.",
+      },
+      {
+        kind: "question",
+        dark: true,
+        n: 3,
+        q: "Did you look at theirs too?",
+        headline: "Sharing ≠ just showing.",
+        body: "Posting yours invites others to post theirs. We measure ourselves against friends, and look for people with the same taste. That's **social comparison**.",
+        note: "finding your tribe",
+      },
+      {
+        kind: "question",
+        dark: true,
+        n: 4,
+        q: "Did it ever feel risky?",
+        headline: "Public ≠ private.",
+        body: "Wrapped invites you to share what you played, and some people feel judged or embarrassed by their list. We curate what we show. That's **self-presentation**.",
+        note: "often: proud, not private",
+      },
+      {
+        kind: "takeaway",
+        dark: false,
+        lines: [
+          "Data isn't automatically [[yours.]]",
+          "It has to feel like a *mirror*, not a [[report.]]",
+        ],
+        note: "(save this before your next recap)",
+      },
+    ],
+    article: [
+      "Spotify Wrapped doesn't spread because people love statistics. It spreads because the stats feel like a picture of who you are.",
+      "In 2016, Spotify launched Wrapped, a personal recap of your year. By 2022, over 156 million users opened theirs. In 2025, 200 million engaged in the first 24 hours. A senior Spotify marketing exec has described it as a yearly spotlight on how people see themselves.",
+      "Listening is private. Press play, skip a few, hit repeat. Most of it never leaves your headphones. Wrapped turns it into something you can show.",
+      "It starts with the mirror. People like understanding themselves, and a list of top songs feels less like data and more like a portrait.",
+      "Then it makes you feel special, but not alone. It tells you that you listen to an artist more than most people, in a format millions of others share. We want to stand out and belong at the same time.",
+      "Posting yours invites others to post theirs. We measure ourselves against friends and look for people with the same taste.",
+      "It isn't always comfortable. Some people feel judged or embarrassed by their list, so we curate what we show.",
+      "Your data. Their billboard.",
+      "The takeaway for anyone building a product: data isn't automatically yours. It has to feel like a mirror, not a report.",
+    ],
+  },
   {
     slug: "crystal-pepsi",
     kind: "Deep dive",
